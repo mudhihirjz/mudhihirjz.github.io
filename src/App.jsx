@@ -3,14 +3,17 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faBookOpen,
   faCloudArrowUp,
+  faDownload,
   faHandshake,
   faLightbulb,
   faUser,
 } from '@fortawesome/free-solid-svg-icons';
 import {
   faJava,
+  faLinux,
   faPostgresql,
   faWhatsapp,
+  faWindows,
 } from '@fortawesome/free-brands-svg-icons';
 
 const icons = {
@@ -224,6 +227,49 @@ const articles = [
   },
 ];
 
+const appDownloads = [
+  {
+    platform: 'Linux',
+    os: 'linux',
+    format: 'AppImage',
+    detail: 'Portable · 64-bit',
+    icon: faLinux,
+    href: 'https://github.com/metooonly/z_j/releases/download/v0.1.17/My.Local.Vault_0.1.17_amd64.AppImage',
+  },
+  {
+    platform: 'Ubuntu / Debian',
+    os: 'linux',
+    format: 'DEB package',
+    detail: '64-bit',
+    icon: faLinux,
+    href: 'https://github.com/metooonly/z_j/releases/download/v0.1.17/My.Local.Vault_0.1.17_amd64.deb',
+  },
+  {
+    platform: 'Fedora',
+    os: 'linux',
+    format: 'RPM package',
+    detail: '64-bit',
+    icon: faLinux,
+    href: 'https://github.com/metooonly/z_j/releases/download/v0.1.17/My.Local.Vault-0.1.17-1.x86_64.rpm',
+  },
+  {
+    platform: 'Windows',
+    os: 'windows',
+    format: 'EXE installer',
+    detail: '64-bit',
+    icon: faWindows,
+    href: 'https://github.com/metooonly/z_j/releases/download/v0.1.17/My.Local.Vault_0.1.17_x64-setup.exe',
+  },
+  {
+    platform: 'Windows',
+    os: 'windows',
+    format: 'MSI installer',
+    detail: '64-bit',
+    icon: faWindows,
+    href: 'https://github.com/metooonly/z_j/releases/download/v0.1.17/My.Local.Vault_0.1.17_x64_en-US.msi',
+  },
+];
+
 const closingImages = [
   {
     title: 'Explore · Learn · Innovate',
@@ -393,6 +439,40 @@ function Learning() {
   );
 }
 
+function AppDownloads() {
+  return (
+    <section className="downloads-section" id="downloads">
+      <div className="section-heading">
+        <h2>
+          <FontAwesomeIcon icon={faDownload} />
+          Get My Local Vault
+        </h2>
+        <span className="version-badge">Version 0.1.17</span>
+      </div>
+      <p className="downloads-intro">Choose the installer that matches your operating system.</p>
+      <div className="download-grid">
+        {appDownloads.map((download) => (
+          <a
+            className="download-card"
+            href={download.href}
+            key={download.format}
+            download
+          >
+            <span className={`download-platform-icon ${download.os}`}>
+              <FontAwesomeIcon icon={download.icon} />
+            </span>
+            <span className="download-copy">
+              <strong>{download.platform}</strong>
+              <span>{download.format} · {download.detail}</span>
+            </span>
+            <FontAwesomeIcon className="download-action" icon={faDownload} />
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function ArticleModal({ article, onClose }) {
   useEffect(() => {
     const handleKeyDown = (event) => {
@@ -551,6 +631,7 @@ function App() {
       <main className="page-content">
         <HighlightCards />
         <Learning />
+        <AppDownloads />
         <Articles />
         <ContactBanner />
         <Contact />

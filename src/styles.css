@@ -458,6 +458,100 @@ button {
   scroll-margin-top: 18px;
 }
 
+.downloads-section {
+  display: grid;
+  gap: 12px;
+  scroll-margin-top: 18px;
+}
+
+.downloads-section .section-heading h2 svg {
+  color: #22c5ff;
+}
+
+.version-badge {
+  padding: 7px 11px;
+  border: 1px solid rgba(38, 133, 255, 0.4);
+  border-radius: 999px;
+  background: rgba(16, 113, 255, 0.1);
+  color: #b7d8ff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.downloads-intro {
+  margin: -5px 0 0;
+  color: #c0c9dc;
+  font-size: 13px;
+}
+
+.download-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.download-card {
+  display: flex;
+  min-width: 0;
+  min-height: 76px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(101, 145, 221, 0.31);
+  border-radius: 13px;
+  background: linear-gradient(120deg, #0d1832, #0c1730);
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.download-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(23, 169, 255, 0.65);
+  background: linear-gradient(120deg, #102247, #0d1d3c);
+}
+
+.download-platform-icon {
+  display: grid;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 11px;
+  background: rgba(24, 152, 255, 0.13);
+  color: #52bfff;
+  font-size: 22px;
+}
+
+.download-platform-icon.windows {
+  background: rgba(0, 164, 239, 0.13);
+  color: #39bdf4;
+}
+
+.download-copy {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 4px;
+}
+
+.download-copy strong {
+  overflow: hidden;
+  font-family: Manrope, sans-serif;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.download-copy > span {
+  color: #aebbd4;
+  font-size: 11px;
+}
+
+.download-action {
+  flex: 0 0 auto;
+  color: #20c6ff;
+  font-size: 15px;
+}
+
 .section-heading {
   display: flex;
   align-items: center;
@@ -1021,6 +1115,32 @@ button {
     gap: 12px;
   }
 
+  .download-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .download-card {
+    min-height: 72px;
+    gap: 9px;
+    padding: 10px;
+  }
+
+  .download-platform-icon {
+    flex-basis: 34px;
+    width: 34px;
+    height: 34px;
+    font-size: 19px;
+  }
+
+  .download-copy strong {
+    font-size: 12px;
+  }
+
+  .download-copy > span {
+    font-size: 10px;
+  }
+
   .highlight-card {
     min-height: 150px;
   }
@@ -1204,6 +1324,10 @@ button {
 
   .skill-pill {
     min-width: 100%;
+  }
+
+  .download-grid {
+    grid-template-columns: 1fr;
   }
 
   .whatsapp-button {
