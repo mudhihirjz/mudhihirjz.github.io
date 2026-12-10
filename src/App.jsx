@@ -229,20 +229,12 @@ const articles = [
 
 const appDownloads = [
   {
-    platform: 'Linux',
-    os: 'linux',
-    format: 'AppImage',
-    detail: 'Portable · 64-bit',
-    icon: faLinux,
-    href: 'https://github.com/metooonly/z_j/releases/download/v0.1.17/My.Local.Vault_0.1.17_amd64.AppImage',
-  },
-  {
     platform: 'Ubuntu / Debian',
     os: 'linux',
     format: 'DEB package',
     detail: '64-bit',
     icon: faLinux,
-    href: 'https://github.com/metooonly/z_j/releases/download/v0.1.17/My.Local.Vault_0.1.17_amd64.deb',
+    href: 'https://github.com/metooonly/z_j/releases/download/v0.1.17/My.Local.Vault_0.1.18_amd64.deb',
   },
   {
     platform: 'Fedora',
@@ -250,7 +242,7 @@ const appDownloads = [
     format: 'RPM package',
     detail: '64-bit',
     icon: faLinux,
-    href: 'https://github.com/metooonly/z_j/releases/download/v0.1.17/My.Local.Vault-0.1.17-1.x86_64.rpm',
+    href: 'https://github.com/metooonly/z_j/releases/download/v0.1.17/My.Local.Vault-0.1.18-1.x86_64.rpm',
   },
   {
     platform: 'Windows',
@@ -258,7 +250,7 @@ const appDownloads = [
     format: 'EXE installer',
     detail: '64-bit',
     icon: faWindows,
-    href: 'https://github.com/metooonly/z_j/releases/download/v0.1.17/My.Local.Vault_0.1.17_x64-setup.exe',
+    href: 'https://github.com/metooonly/z_j/releases/download/v0.1.17/My.Local.Vault_0.1.18_x64-setup.exe',
   },
   {
     platform: 'Windows',
@@ -266,7 +258,7 @@ const appDownloads = [
     format: 'MSI installer',
     detail: '64-bit',
     icon: faWindows,
-    href: 'https://github.com/metooonly/z_j/releases/download/v0.1.17/My.Local.Vault_0.1.17_x64_en-US.msi',
+    href: 'https://github.com/metooonly/z_j/releases/download/v0.1.17/My.Local.Vault_0.1.18_x64_en-US.msi',
   },
 ];
 
@@ -447,7 +439,7 @@ function AppDownloads() {
           <FontAwesomeIcon icon={faDownload} />
           Get My Local Vault
         </h2>
-        <span className="version-badge">Version 0.1.17</span>
+        <span className="version-badge">Version 0.1.18</span>
       </div>
       <p className="downloads-intro">Choose the installer that matches your operating system.</p>
       <div className="download-grid">
