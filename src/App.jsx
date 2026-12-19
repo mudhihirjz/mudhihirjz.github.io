@@ -234,7 +234,7 @@ const appDownloads = [
     format: 'DEB package',
     detail: '64-bit',
     icon: faLinux,
-    href: 'https://github.com/metooonly/z_j/releases/download/v0.1.17/My.Local.Vault_0.1.21_amd64.deb',
+    href: 'https://github.com/metooonly/z_j/releases/download/v0.1.17/My.Local.Vault_0.1.22_amd64.deb',
   },
   {
     platform: 'Fedora',
@@ -242,7 +242,7 @@ const appDownloads = [
     format: 'RPM package',
     detail: '64-bit',
     icon: faLinux,
-    href: 'https://github.com/metooonly/z_j/releases/download/v0.1.17/My.Local.Vault-0.1.21-1.x86_64.rpm',
+    href: 'https://github.com/metooonly/z_j/releases/download/v0.1.17/My.Local.Vault-0.1.22-1.x86_64.rpm',
   },
   {
     platform: 'Windows',
@@ -250,7 +250,7 @@ const appDownloads = [
     format: 'EXE installer',
     detail: '64-bit',
     icon: faWindows,
-    href: 'https://github.com/metooonly/z_j/releases/download/v0.1.17/My.Local.Vault_0.1.21_x64-setup.exe',
+    href: 'https://github.com/metooonly/z_j/releases/download/v0.1.17/My.Local.Vault_0.1.22_x64-setup.exe',
   },
   {
     platform: 'Windows',
@@ -258,7 +258,7 @@ const appDownloads = [
     format: 'MSI installer',
     detail: '64-bit',
     icon: faWindows,
-    href: 'https://github.com/metooonly/z_j/releases/download/v0.1.17/My.Local.Vault_0.1.21_x64_en-US.msi',
+    href: 'https://github.com/metooonly/z_j/releases/download/v0.1.17/My.Local.Vault_0.1.22_x64_en-US.msi',
   },
 ];
 
