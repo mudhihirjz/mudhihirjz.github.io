@@ -439,7 +439,7 @@ function AppDownloads() {
           <FontAwesomeIcon icon={faDownload} />
           Get My Local Vault
         </h2>
-        <span className="version-badge">Version 0.1.21</span>
+        <span className="version-badge">Version 0.1.22</span>
       </div>
       <p className="downloads-intro">Choose the installer that matches your operating system.</p>
       <div className="download-grid">
