@@ -397,9 +397,12 @@ button {
 .chat-fullview {
   position: fixed;
   z-index: 100;
-  inset: 0;
+  inset: auto 0 auto;
+  top: var(--chat-viewport-top, 0px);
+  height: var(--chat-viewport-height, 100dvh);
   display: grid;
-  grid-template-rows: 74px 1fr 82px;
+  grid-template-rows: 74px minmax(0, 1fr) auto;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
   background:
     radial-gradient(circle at 50% 20%, rgba(82, 174, 255, 0.15), transparent 30%),
     linear-gradient(145deg, #edf6ff, #dbeaff);
@@ -884,7 +887,7 @@ button {
   }
 
   .chat-fullview {
-    grid-template-rows: 68px 1fr 74px;
+    grid-template-rows: 68px minmax(0, 1fr) auto;
   }
 }
 

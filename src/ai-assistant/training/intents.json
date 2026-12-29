@@ -42,13 +42,24 @@
       "technical skills",
       "his skills",
       "about his skills",
-      "what is he learning",
       "ujuzi gani",
       "teknolojia gani",
-      "anajifunza nini"
+      "anajifunza teknolojia gani"
     ],
-    "keywords": ["skills", "technology", "technologies", "framework", "database", "programming", "ujuzi", "teknolojia", "anajifunza"],
-    "examples": ["What technologies does Mudhihir use?", "What is he learning?", "Mudhihir ana ujuzi gani?"]
+    "keywords": ["skills", "technology", "technologies", "framework", "database", "programming", "ujuzi", "teknolojia"],
+    "examples": ["What technologies does Mudhihir use?", "Which topics appear on his portfolio?", "Mudhihir ana ujuzi gani?"]
+  },
+  {
+    "id": "learning",
+    "phrases": ["what is he learning", "what is he currently learning", "what is he studying", "anajifunza nini", "anasoma nini sasa"],
+    "keywords": ["learning", "learn", "studying", "anajifunza", "anasoma"],
+    "examples": ["What is Mudhihir learning?", "Anajifunza nini kwa sasa?"]
+  },
+  {
+    "id": "professional_interests",
+    "phrases": ["professional interests", "areas of professional interest", "what interests him professionally", "mambo yanayomvutia kikazi", "mambo gani yanamvutia kikazi", "maslahi yake ya kitaaluma"],
+    "keywords": ["professional", "professionally", "kikazi", "kitaaluma"],
+    "examples": ["What are Mudhihir's professional interests?", "Mambo gani yanamvutia kikazi?"]
   },
   {
     "id": "projects",

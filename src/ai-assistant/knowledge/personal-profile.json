@@ -1,8 +1,27 @@
 {
   "full_name": "Mudhihir JZ",
+  "display_name": "Mudhihir JZ",
+  "professional_title": "Backend Developer to Come",
+  "professional_focus": {
+    "en": "backend development",
+    "sw": "maendeleo ya backend"
+  },
   "career_goal": {
     "en": "an aspiring backend developer",
     "sw": "anayelenga kuwa backend developer"
   },
+  "current_learning": [
+    "Backend Development",
+    "Java",
+    "Spring Boot",
+    "PostgreSQL",
+    "REST APIs"
+  ],
+  "professional_interests": [
+    "Backend Development",
+    "Software Development",
+    "Building practical software systems",
+    "Learning new technologies"
+  ],
   "portfolio_title": "Backend Developer to Come"
 }

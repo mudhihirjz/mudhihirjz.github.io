@@ -20,10 +20,26 @@
     },
     "career": {
       "en": [
-        "The portfolio describes Mudhihir JZ as {careerGoal} and uses the title “{portfolioTitle}”. It does not provide more verified career details yet."
+        "The profile lists his title as “{professionalTitle}” and his professional focus as {professionalFocus}. It describes him as {careerGoal}."
       ],
       "sw": [
-        "Portfolio inamtaja Mudhihir JZ kama {careerGoal} na inaonyesha title “{portfolioTitle}”. Bado haina taarifa nyingine za kazi zilizothibitishwa."
+        "Wasifu unaonyesha title yake kama “{professionalTitle}” na mwelekeo wake wa kitaaluma kuwa {professionalFocus}. Unamtaja kama {careerGoal}."
+      ]
+    },
+    "learning": {
+      "en": [
+        "He is currently learning {learningTopics}. These are learning topics, not claims of professional experience."
+      ],
+      "sw": [
+        "Kwa sasa anajifunza {learningTopics}. Hizi ni mada anazojifunza, si madai ya uzoefu wa kikazi."
+      ]
+    },
+    "professional_interests": {
+      "en": [
+        "His professional interests include {professionalInterests}."
+      ],
+      "sw": [
+        "Mambo yanayomvutia kikazi ni {professionalInterests}."
       ]
     },
     "skills": {

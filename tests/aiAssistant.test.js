@@ -121,6 +121,45 @@ test('career responses interpolate the localized goal instead of the profile obj
   }
 });
 
+test('answers learning and professional-interest questions using the supplied profile', () => {
+  const context = getConversationContext([], 12);
+  const questions = [
+    ['en', 'What is he learning?', 'What are his professional interests?'],
+    ['sw', 'Anajifunza nini kwa sasa?', 'Mambo gani yanamvutia kikazi?'],
+  ];
+
+  for (const [language, learningQuestion, interestsQuestion] of questions) {
+    const learningIntent = recognizeIntent(learningQuestion, intents, context, fallbackRules);
+    assert.equal(learningIntent.intent, 'learning');
+    const learningResponse = generateResponse({
+      recognition: learningIntent,
+      language,
+      context,
+      identity,
+      patterns,
+      profile,
+      skills,
+      interests,
+    });
+    assert.ok(learningResponse.includes(profile.current_learning.join(', ')));
+
+    const interestsIntent = recognizeIntent(interestsQuestion, intents, context, fallbackRules);
+    assert.equal(interestsIntent.intent, 'professional_interests');
+    const professionalInterestsResponse = generateResponse({
+      recognition: interestsIntent,
+      language,
+      context,
+      identity,
+      patterns,
+      profile,
+      skills,
+      interests,
+    });
+    assert.ok(professionalInterestsResponse.includes(profile.professional_interests[0]));
+    assert.ok(professionalInterestsResponse.includes(profile.professional_interests.at(-1)));
+  }
+});
+
 test('conversation storage limits history and surfaces corrupted records', () => {
   const storage = new MemoryStorage();
   const messages = ['one', 'two', 'three'].map((content, index) => ({

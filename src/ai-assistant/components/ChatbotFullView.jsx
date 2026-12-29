@@ -36,6 +36,7 @@ function ChatbotFullView({ onClose }) {
   const [storageIssue, setStorageIssue] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const [isStreaming, setIsStreaming] = useState(false);
+  const chatRef = useRef(null);
   const conversationRef = useRef(null);
   const typingTimerRef = useRef(null);
 
@@ -72,6 +73,28 @@ function ChatbotFullView({ onClose }) {
     if (typingTimerRef.current !== null) {
       clearTimeout(typingTimerRef.current);
     }
+  }, []);
+
+  useEffect(() => {
+    const chat = chatRef.current;
+    const viewport = window.visualViewport;
+    if (!chat || !viewport) return undefined;
+
+    function syncToVisualViewport() {
+      chat.style.setProperty('--chat-viewport-top', `${viewport.offsetTop}px`);
+      chat.style.setProperty('--chat-viewport-height', `${viewport.height}px`);
+    }
+
+    syncToVisualViewport();
+    viewport.addEventListener('resize', syncToVisualViewport);
+    viewport.addEventListener('scroll', syncToVisualViewport);
+    window.addEventListener('resize', syncToVisualViewport);
+
+    return () => {
+      viewport.removeEventListener('resize', syncToVisualViewport);
+      viewport.removeEventListener('scroll', syncToVisualViewport);
+      window.removeEventListener('resize', syncToVisualViewport);
+    };
   }, []);
 
   useEffect(() => {
@@ -175,7 +198,13 @@ function ChatbotFullView({ onClose }) {
   }
 
   return (
-    <section className="chat-fullview" role="dialog" aria-modal="true" aria-label="AI chat">
+    <section
+      className="chat-fullview"
+      role="dialog"
+      aria-modal="true"
+      aria-label="AI chat"
+      ref={chatRef}
+    >
       <header className="chat-header">
         <button
           type="button"
