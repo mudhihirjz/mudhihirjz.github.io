@@ -34,7 +34,9 @@ function ChatbotFullView({ onClose }) {
   const [messages, setMessages] = useState([]);
   const [historyReady, setHistoryReady] = useState(false);
   const [storageIssue, setStorageIssue] = useState('');
+  const [isTyping, setIsTyping] = useState(false);
   const conversationRef = useRef(null);
+  const typingTimerRef = useRef(null);
 
   useEffect(() => {
     try {
@@ -54,7 +56,7 @@ function ChatbotFullView({ onClose }) {
   }, []);
 
   useEffect(() => {
-    if (!historyReady || storageIssue || messages.length === 0) return;
+    if (!historyReady || storageIssue || isTyping || messages.length === 0) return;
 
     try {
       saveConversation(messages, storageConfig);
@@ -63,7 +65,13 @@ function ChatbotFullView({ onClose }) {
       console.error('Could not save the chat history.', error);
       setStorageIssue('Browser storage is unavailable. This conversation will not be saved.');
     }
-  }, [historyReady, messages, storageIssue]);
+  }, [historyReady, isTyping, messages, storageIssue]);
+
+  useEffect(() => () => {
+    if (typingTimerRef.current !== null) {
+      clearTimeout(typingTimerRef.current);
+    }
+  }, []);
 
   useEffect(() => {
     if (conversationRef.current) {
@@ -74,7 +82,7 @@ function ChatbotFullView({ onClose }) {
   function sendMessage(event) {
     event.preventDefault();
     const content = message.trim();
-    if (!content) return;
+    if (!content || isTyping) return;
 
     const context = getConversationContext(messages, assistantConfig.maxContextMessages);
     const detectedLanguage = detectLanguage(
@@ -100,20 +108,34 @@ function ChatbotFullView({ onClose }) {
       intent: recognition.intent,
       confidenceLevel: recognition.confidenceLevel,
     };
-    const nextMessages = [
-      ...messages,
-      { ...common, id: crypto.randomUUID(), role: 'user', content, timestamp },
-      { ...common, id: crypto.randomUUID(), role: 'assistant', content: response, timestamp },
-    ].slice(-storageConfig.maxMessages);
+    const userMessage = { ...common, id: crypto.randomUUID(), role: 'user', content, timestamp };
+    const assistantMessage = {
+      ...common,
+      id: crypto.randomUUID(),
+      role: 'assistant',
+      content: response,
+      timestamp,
+    };
 
-    setMessages(nextMessages);
+    setMessages([...messages, userMessage].slice(-storageConfig.maxMessages));
+    setIsTyping(true);
+    typingTimerRef.current = setTimeout(() => {
+      setMessages([...messages, userMessage, assistantMessage].slice(-storageConfig.maxMessages));
+      setIsTyping(false);
+      typingTimerRef.current = null;
+    }, 650);
     setMessage('');
   }
 
   function clearHistory() {
     try {
       clearConversation(storageConfig);
+      if (typingTimerRef.current !== null) {
+        clearTimeout(typingTimerRef.current);
+        typingTimerRef.current = null;
+      }
       setMessages([]);
+      setIsTyping(false);
       setStorageIssue('');
     } catch (error) {
       if (!isStorageException(error)) throw error;
@@ -125,7 +147,12 @@ function ChatbotFullView({ onClose }) {
   return (
     <section className="chat-fullview" role="dialog" aria-modal="true" aria-label="AI chat">
       <header className="chat-header">
-        <button type="button" onClick={onClose} aria-label="Back to portfolio">
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Back to portfolio"
+          disabled={isTyping}
+        >
           <FontAwesomeIcon icon={faArrowLeft} />
         </button>
         <div className="chat-assistant">
@@ -162,6 +189,22 @@ function ChatbotFullView({ onClose }) {
         ) : (
           messages.map((item) => <MessageBubble key={item.id} message={item} />)
         )}
+        {historyReady && isTyping && (
+          <div
+            className="chat-message chat-message--assistant chat-message--typing"
+            role="status"
+            aria-label={`${identity.assistant.name} is typing`}
+          >
+            <AssistantAvatar className="chat-message-avatar" />
+            <div className="chat-message-content">
+              <span className="chat-typing-dots" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </span>
+            </div>
+          </div>
+        )}
       </div>
       <ChatInput
         value={message}
@@ -169,6 +212,7 @@ function ChatbotFullView({ onClose }) {
         onSubmit={sendMessage}
         maxLength={assistantConfig.maxMessageLength}
         disabled={!historyReady}
+        isTyping={isTyping}
       />
     </section>
   );

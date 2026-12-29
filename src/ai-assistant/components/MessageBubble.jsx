@@ -1,4 +1,6 @@
 import AssistantAvatar from './AssistantAvatar.jsx';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faUser } from '@fortawesome/free-solid-svg-icons';
 
 function MessageBubble({ message }) {
   return (
@@ -6,8 +8,19 @@ function MessageBubble({ message }) {
       className={`chat-message chat-message--${message.role}`}
       lang={message.language === 'sw' ? 'sw' : 'en'}
     >
-      {message.role === 'assistant' && <AssistantAvatar className="chat-message-avatar" />}
-      <div className="chat-message-content">{message.content}</div>
+      {message.role === 'assistant' ? (
+        <>
+          <AssistantAvatar className="chat-message-avatar" />
+          <div className="chat-message-content">{message.content}</div>
+        </>
+      ) : (
+        <>
+          <div className="chat-message-content">{message.content}</div>
+          <span className="chat-message-avatar chat-message-avatar--user" aria-hidden="true">
+            <FontAwesomeIcon icon={faUser} />
+          </span>
+        </>
+      )}
     </div>
   );
 }
