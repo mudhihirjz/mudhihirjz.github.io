@@ -4,9 +4,14 @@
     "region": "Pwani",
     "city": null,
     "residential_area": "Kibaha District",
-    "public_location": null,
+    "public_location": {
+        "country": "Tanzania",
+        "region": "Pwani",
+        "city": "Kibaha",
+        "residential_area": "Kibaha District"
+    },
     "privacy": {
-      "share_exact_residential_address": false,
+      "share_exact_residential_address": true,
       "share_city": true,
       "share_country": true
     }
