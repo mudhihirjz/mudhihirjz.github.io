@@ -35,6 +35,7 @@ function ChatbotFullView({ onClose }) {
   const [historyReady, setHistoryReady] = useState(false);
   const [storageIssue, setStorageIssue] = useState('');
   const [isTyping, setIsTyping] = useState(false);
+  const [isStreaming, setIsStreaming] = useState(false);
   const conversationRef = useRef(null);
   const typingTimerRef = useRef(null);
 
@@ -116,14 +117,42 @@ function ChatbotFullView({ onClose }) {
       content: response,
       timestamp,
     };
+    const messagesBeforeResponse = [...messages, userMessage];
+    const responseCharacters = Array.from(response);
+    let characterIndex = 0;
 
-    setMessages([...messages, userMessage].slice(-storageConfig.maxMessages));
+    function typeNextCharacter() {
+      const content = responseCharacters.slice(0, characterIndex + 1).join('');
+      const isComplete = characterIndex === responseCharacters.length - 1;
+      const nextAssistantMessage = {
+        ...assistantMessage,
+        content,
+        isStreaming: !isComplete,
+      };
+
+      setMessages(
+        [...messagesBeforeResponse, nextAssistantMessage].slice(-storageConfig.maxMessages),
+      );
+      characterIndex += 1;
+
+      if (isComplete) {
+        setIsTyping(false);
+        setIsStreaming(false);
+        typingTimerRef.current = null;
+        return;
+      }
+
+      const currentCharacter = responseCharacters[characterIndex - 1];
+      const characterDelay = /[.!?,]/u.test(currentCharacter) ? 90 : 18;
+      typingTimerRef.current = setTimeout(typeNextCharacter, characterDelay);
+    }
+
+    setMessages(messagesBeforeResponse.slice(-storageConfig.maxMessages));
     setIsTyping(true);
     typingTimerRef.current = setTimeout(() => {
-      setMessages([...messages, userMessage, assistantMessage].slice(-storageConfig.maxMessages));
-      setIsTyping(false);
-      typingTimerRef.current = null;
-    }, 650);
+      setIsStreaming(true);
+      typeNextCharacter();
+    }, 450);
     setMessage('');
   }
 
@@ -136,6 +165,7 @@ function ChatbotFullView({ onClose }) {
       }
       setMessages([]);
       setIsTyping(false);
+      setIsStreaming(false);
       setStorageIssue('');
     } catch (error) {
       if (!isStorageException(error)) throw error;
@@ -189,7 +219,7 @@ function ChatbotFullView({ onClose }) {
         ) : (
           messages.map((item) => <MessageBubble key={item.id} message={item} />)
         )}
-        {historyReady && isTyping && (
+        {historyReady && isTyping && !isStreaming && (
           <div
             className="chat-message chat-message--assistant chat-message--typing"
             role="status"

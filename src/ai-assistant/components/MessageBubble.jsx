@@ -7,6 +7,7 @@ function MessageBubble({ message }) {
     <div
       className={`chat-message chat-message--${message.role}`}
       lang={message.language === 'sw' ? 'sw' : 'en'}
+      aria-live={message.isStreaming ? 'off' : undefined}
     >
       {message.role === 'assistant' ? (
         <>
