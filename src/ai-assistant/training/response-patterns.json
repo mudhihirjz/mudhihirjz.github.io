@@ -44,18 +44,18 @@
     },
     "skills": {
       "en": [
-        "The portfolio currently lists these topics: {topics}. The programming languages and their listed levels are: {programmingLanguages}. {proficiencyStatus}"
+        "The profile lists these technical skills by category and level: {categorizedSkills}. The portfolio also displays these focus topics: {topics}. {proficiencyStatus}"
       ],
       "sw": [
-        "Portfolio kwa sasa inaorodhesha mada hizi: {topics}. Lugha za programu na viwango vilivyoainishwa ni: {programmingLanguages}. {proficiencyStatus}"
+        "Wasifu unaorodhesha ujuzi huu wa teknolojia kwa makundi na viwango: {categorizedSkills}. Mada hizi pia zinaonekana kwenye portfolio: {topics}. {proficiencyStatus}"
       ]
     },
     "technology": {
       "en": [
-        "The portfolio lists these technology-related topics: {topics}. The programming languages and their listed levels are: {programmingLanguages}. {proficiencyStatus}"
+        "The profile lists these technologies by category and level: {categorizedSkills}. The portfolio also displays these technology-related topics: {topics}. {proficiencyStatus}"
       ],
       "sw": [
-        "Portfolio inaorodhesha mada hizi zinazohusiana na teknolojia: {topics}. Lugha za programu na viwango vilivyoainishwa ni: {programmingLanguages}. {proficiencyStatus}"
+        "Wasifu unaorodhesha teknolojia hizi kwa makundi na viwango: {categorizedSkills}. Mada hizi zinazohusiana na teknolojia pia zipo kwenye portfolio: {topics}. {proficiencyStatus}"
       ]
     },
     "interests": {

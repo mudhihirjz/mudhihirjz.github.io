@@ -246,6 +246,45 @@ test('answers programming-language questions with the listed learning levels', (
   }
 });
 
+test('answers skill questions with every supplied category and learning status', () => {
+  const context = getConversationContext([], 12);
+  const questions = [
+    ['en', 'Which databases is he learning?'],
+    ['sw', 'Hifadhidata anazojifunza ni zipi?'],
+  ];
+  const categories = [
+    'programming_languages',
+    'backend_technologies',
+    'databases',
+    'frontend_technologies',
+    'desktop_frameworks',
+    'tools_and_platforms',
+  ];
+
+  for (const [language, question] of questions) {
+    const recognition = recognizeIntent(question, intents, context, fallbackRules);
+    assert.equal(recognition.intent, 'skills');
+    const response = generateResponse({
+      recognition,
+      language,
+      context,
+      identity,
+      education,
+      patterns,
+      profile,
+      skills,
+      interests,
+    });
+
+    for (const category of categories) {
+      for (const item of skills[category]) {
+        assert.ok(response.includes(item.name), `${item.name} should appear in the response`);
+      }
+    }
+    assert.match(response, /learning|anazijifunza/);
+  }
+});
+
 test('conversation storage limits history and surfaces corrupted records', () => {
   const storage = new MemoryStorage();
   const messages = ['one', 'two', 'three'].map((content, index) => ({

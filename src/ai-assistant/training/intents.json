@@ -44,14 +44,26 @@
       "about his skills",
       "which programming languages is he learning",
       "what programming languages is he learning",
+      "what backend technologies is he learning",
+      "which databases is he learning",
+      "what frontend technologies is he learning",
+      "what desktop frameworks is he learning",
+      "what tools and platforms is he learning",
       "lugha gani za programu",
       "anajifunza lugha gani za programu",
+      "teknolojia za backend anazojifunza",
+      "hifadhidata anazojifunza",
+      "hifadhidata anazojifunza ni zipi",
+      "hifadhidata gani anazojifunza",
+      "teknolojia za frontend anazojifunza",
+      "framework za desktop anazojifunza",
+      "zana na majukwaa anazojifunza",
       "ujuzi gani",
       "teknolojia gani",
       "anajifunza teknolojia gani"
     ],
-    "keywords": ["skills", "technology", "technologies", "framework", "database", "programming", "ujuzi", "teknolojia"],
-    "examples": ["What technologies does Mudhihir use?", "Which topics appear on his portfolio?", "Which programming languages is he learning?", "Mudhihir ana ujuzi gani?"]
+    "keywords": ["skills", "technology", "technologies", "framework", "frameworks", "database", "databases", "programming", "backend", "frontend", "desktop", "tools", "platforms", "ujuzi", "teknolojia", "hifadhidata", "zana", "majukwaa"],
+    "examples": ["What technologies does Mudhihir use?", "Which topics appear on his portfolio?", "Which programming languages is he learning?", "Which databases is he learning?", "Mudhihir ana ujuzi gani?"]
   },
   {
     "id": "learning",

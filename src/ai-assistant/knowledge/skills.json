@@ -13,6 +13,99 @@
       "level": "learning"
     }
   ],
+  "backend_technologies": [
+    {
+      "name": "Spring Boot",
+      "language": "Java",
+      "level": "learning"
+    },
+    {
+      "name": "Node.js",
+      "language": "JavaScript",
+      "level": "learning"
+    },
+    {
+      "name": "Crow",
+      "language": "C++",
+      "level": "learning"
+    }
+  ],
+  "databases": [
+    {
+      "name": "PostgreSQL",
+      "level": "learning"
+    },
+    {
+      "name": "MariaDB",
+      "level": "learning"
+    },
+    {
+      "name": "MySQL",
+      "level": "learning"
+    },
+    {
+      "name": "SQLite",
+      "level": "learning"
+    }
+  ],
+  "frontend_technologies": [
+    {
+      "name": "HTML",
+      "level": "learning"
+    },
+    {
+      "name": "CSS",
+      "level": "learning"
+    },
+    {
+      "name": "React",
+      "level": "learning"
+    }
+  ],
+  "desktop_frameworks": [
+    {
+      "name": "Qt 6",
+      "level": "learning"
+    },
+    {
+      "name": "Tauri",
+      "level": "learning"
+    }
+  ],
+  "tools_and_platforms": [
+    {
+      "name": "Git",
+      "level": "learning"
+    },
+    {
+      "name": "GitHub",
+      "level": "learning"
+    },
+    {
+      "name": "Visual Studio Code",
+      "level": "learning"
+    },
+    {
+      "name": "Linux (Fedora)",
+      "level": "learning"
+    },
+    {
+      "name": "IntelliJ IDEA",
+      "level": "learning"
+    },
+    {
+      "name": "Render",
+      "level": "learning"
+    },
+    {
+      "name": "Supabase",
+      "level": "learning"
+    },
+    {
+      "name": "Vercel",
+      "level": "learning"
+    }
+  ],
   "topics_displayed": [
     "Programming",
     "Spring Boot",
