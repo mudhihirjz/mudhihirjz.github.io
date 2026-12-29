@@ -58,9 +58,9 @@
   },
   {
     "id": "career",
-    "phrases": ["career goal", "career aspiration", "what does he want to become", "what is his goal", "malengo ya kazi", "anataka kuwa nani"],
-    "keywords": ["career", "goal", "aspiration", "become", "backend", "developer", "malengo", "kazi", "anataka"],
-    "examples": ["What is Mudhihir's career goal?", "Anataka kuwa developer wa aina gani?"]
+    "phrases": ["career goal", "career aspiration", "what does he want to become", "what is his goal", "malengo ya kazi", "lengo lake la kazi", "lengo la kazi", "anataka kuwa nani"],
+    "keywords": ["career", "goal", "aspiration", "become", "backend", "developer", "malengo", "lengo", "kazi", "anataka"],
+    "examples": ["What is Mudhihir's career goal?", "Anataka kuwa developer wa aina gani?", "Lengo lake la kazi ni nini?"]
   },
   {
     "id": "interests",

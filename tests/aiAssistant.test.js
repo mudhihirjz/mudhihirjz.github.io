@@ -67,6 +67,13 @@ test('recognizes identity and education questions without guessing vague single 
   assert.equal(recognizeIntent('Mudhihir', intents, context, fallbackRules).intent, 'unknown');
 });
 
+test('recognizes a natural Kiswahili career-goal question', () => {
+  const context = getConversationContext([], 12);
+  const result = recognizeIntent('Lengo lake la kazi ni nini?', intents, context, fallbackRules);
+  assert.equal(result.intent, 'career');
+  assert.equal(result.needsClarification, false);
+});
+
 test('uses prior intent for follow-ups and requests clarification when ambiguous', () => {
   const context = getConversationContext([
     { role: 'assistant', intent: 'identity', language: 'en', content: 'I represent Mudhihir.' },
