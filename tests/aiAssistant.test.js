@@ -113,11 +113,11 @@ test('resolves person pronouns with context when previously discussing Mudhihir'
 
 test('uses prior intent for follow-ups and requests clarification when ambiguous', () => {
   const context = getConversationContext([
-    { role: 'assistant', intent: 'identity', language: 'en', content: 'I represent Mudhihir.' },
+    { role: 'assistant', intent: 'assistant_identity', language: 'en', content: 'I am MJz AI Assistant.' },
   ], 12);
 
   const followUp = recognizeIntent('What about that?', intents, context, fallbackRules);
-  assert.equal(followUp.intent, 'identity');
+  assert.equal(followUp.intent, 'assistant_identity');
   assert.equal(followUp.isFollowUp, true);
 
   const ambiguous = recognizeIntent('Tell me about that one', intents, {}, fallbackRules);

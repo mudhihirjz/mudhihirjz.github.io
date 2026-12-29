@@ -1,7 +1,7 @@
 [
   {
     "id": "greeting",
-    "phrases": ["hello", "hi", "hey", "good morning", "good afternoon", "good evening", "habari", "hujambo", "mambo", "vipi", "uko aje", "jambo"],
+    "phrases": ["hello", "hi", "hey", "good morning", "good afternoon", "good evening", "habari", "hujambo", "mambo", "vipi", "uko aje", "jambo", "oya vipi"],
     "keywords": ["hello", "hi", "hey", "habari", "hujambo", "mambo", "vipi", "salama", "aje", "morning", "afternoon", "evening", "jambo"],
     "examples": ["Hello!", "Hi there", "Good morning", "Habari!", "Mambo!", "Jambo"]
   },

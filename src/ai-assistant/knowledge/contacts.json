@@ -10,9 +10,9 @@
       "visibility": "public"
     },
     "email": {
-      "address": null,
+      "address": "mudhihirjz@gmail.com",
       "visibility": "public",
-      "status": "pending"
+      "status": "confirmed"
     },
     "linkedin": {
       "url": null,
@@ -20,16 +20,16 @@
       "status": "pending"
     },
     "whatsapp": {
-      "number": null,
-      "url": null,
-      "visibility": "pending"
+      "number": "+255 671 533 265",
+      "url": "https://wa.me/255671533265",
+      "visibility": "confirmed"
     },
     "professional_opportunities": {
       "internship": {
-        "availability": "pending_confirmation"
+        "availability": "confirmed"
       },
       "collaboration": {
-        "availability": "pending_confirmation"
+        "availability": "confirmed"
       }
     }
   },
