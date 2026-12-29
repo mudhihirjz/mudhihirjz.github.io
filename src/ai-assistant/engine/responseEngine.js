@@ -172,11 +172,11 @@ function formatLocation(location, language) {
   const privacy = data.privacy ?? {};
   const parts = [];
   if (privacy.share_country !== false && data.country) {
-    parts.push(data.country);
+    if (typeof data.country === 'string') parts.push(data.country);
   }
-  if (privacy.share_city && data.city) {
+  if (privacy.share_city && typeof data.city === 'string') {
     parts.push(data.city);
-  } else if (privacy.share_city && data.public_location) {
+  } else if (privacy.share_city && typeof data.public_location === 'string') {
     parts.push(data.public_location);
   }
 

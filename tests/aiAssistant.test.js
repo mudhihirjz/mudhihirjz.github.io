@@ -7,9 +7,18 @@ import { recognizeIntent } from '../src/ai-assistant/engine/intentRecognizer.js'
 import { normalizeMessage } from '../src/ai-assistant/engine/messageNormalizer.js';
 import { generateResponse } from '../src/ai-assistant/engine/responseEngine.js';
 import {
+  createConversation,
+  generateAutomaticTitle,
+  getRecommendationThreshold,
+} from '../src/ai-assistant/engine/chatManager.js';
+import {
   clearConversation,
+  clearChatEnvelope,
+  loadChatEnvelope,
   loadConversation,
+  saveChatEnvelope,
   saveConversation,
+  searchConversations,
 } from '../src/ai-assistant/storage/conversationStorage.js';
 
 function readJson(path) {
@@ -504,4 +513,92 @@ test('conversation storage limits history and surfaces corrupted records', () =>
   assert.match(loadConversation(storageConfig, storage).issue, /unreadable/);
   clearConversation(storageConfig, storage);
   assert.equal(loadConversation(storageConfig, storage).messages.length, 0);
+});
+
+test('chat management creates independent conversations and titles', () => {
+  const first = createConversation();
+  const second = createConversation();
+  assert.notEqual(first.id, second.id);
+  assert.equal(first.context.previousIntent, null);
+  assert.equal(second.context.previousIntent, null);
+  assert.equal(generateAutomaticTitle('Who is Mudhihir?'), 'Who is Mudhihir?');
+  assert.equal(generateAutomaticTitle('Tell me about Java'), 'Java');
+  assert.equal(generateAutomaticTitle('I want to learn backend development'), 'backend development');
+  assert.equal(generateAutomaticTitle(''), 'New Conversation');
+
+  first.userMessageCount = 20;
+  first.recommendation = { shownThresholds: [], dismissedThresholds: [], lastShownAt: null };
+  assert.equal(getRecommendationThreshold(first), 20);
+  first.recommendation.shownThresholds.push(20);
+  assert.equal(getRecommendationThreshold(first), null);
+  first.userMessageCount = 40;
+  assert.equal(getRecommendationThreshold(first), 40);
+  first.recommendation.dismissedThresholds.push(40);
+  assert.equal(getRecommendationThreshold(first), null);
+});
+
+test('conversation envelope migrates legacy history and keeps chat context isolated', () => {
+  const storage = new MemoryStorage();
+  const legacyMessage = {
+    id: 'legacy-message',
+    role: 'user',
+    content: 'Old message',
+    timestamp: new Date(0).toISOString(),
+  };
+  storage.setItem(storageConfig.legacyKey, JSON.stringify({ messages: [legacyMessage] }));
+
+  const migration = loadChatEnvelope(storageConfig, storage);
+  assert.equal(migration.migrated, true);
+  assert.equal(migration.envelope.conversations[0].messages[0].text, 'Old message');
+  assert.equal(storage.getItem(storageConfig.legacyKey), null);
+
+  const first = createConversation();
+  const second = createConversation();
+  first.context.previousIntent = 'person_identity';
+  first.messages.push({
+    id: 'first-message',
+    sender: 'user',
+    text: 'Mudhihir',
+    timestamp: new Date().toISOString(),
+  });
+  const envelope = {
+    schemaVersion: storageConfig.version,
+    conversations: [first, second],
+    activeConversationId: first.id,
+  };
+  saveChatEnvelope(envelope, storageConfig, storage);
+
+  const restored = loadChatEnvelope(storageConfig, storage).envelope;
+  assert.equal(restored.activeConversationId, first.id);
+  assert.equal(restored.conversations[0].context.previousIntent, 'person_identity');
+  assert.equal(restored.conversations[1].context.previousIntent, null);
+  assert.equal(searchConversations(restored, 'mudhihir')[0].id, first.id);
+  clearChatEnvelope(storageConfig, storage);
+  assert.equal(storage.getItem(storageConfig.key), null);
+});
+
+test('conversation storage preserves legacy history when migration cannot be saved', () => {
+  const storage = new MemoryStorage();
+  storage.setItem(storageConfig.legacyKey, JSON.stringify({ messages: [] }));
+  storage.setItem = (key, value) => {
+    if (key === storageConfig.key) {
+      throw new DOMException('Storage quota exceeded', 'QuotaExceededError');
+    }
+    storage.values.set(key, value);
+  };
+
+  const result = loadChatEnvelope(storageConfig, storage);
+  assert.equal(result.migrated, true);
+  assert.match(result.issue, /Could not save migrated/);
+  assert.notEqual(storage.getItem(storageConfig.legacyKey), null);
+});
+
+test('conversation storage does not overwrite malformed legacy history', () => {
+  const storage = new MemoryStorage();
+  storage.setItem(storageConfig.legacyKey, '{invalid');
+
+  const result = loadChatEnvelope(storageConfig, storage);
+  assert.match(result.issue, /unreadable/);
+  assert.equal(storage.getItem(storageConfig.key), null);
+  assert.equal(storage.getItem(storageConfig.legacyKey), '{invalid');
 });

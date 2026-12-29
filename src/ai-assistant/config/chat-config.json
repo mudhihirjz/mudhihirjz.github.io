@@ -1,0 +1,31 @@
+{
+  "chat": {
+    "allowMultipleConversations": true,
+    "allowUnlimitedMessages": true,
+    "autoSave": true,
+    "autoGenerateTitle": true,
+    "allowRename": true,
+    "allowDelete": true,
+    "allowSearch": true,
+    "maxTitleLength": 48
+  },
+  "recommendations": {
+    "enabled": true,
+    "thresholds": [20, 40],
+    "dismissible": true,
+    "neverBlockMessages": true
+  },
+  "timestamps": {
+    "enabled": true,
+    "useLocalTimezone": true,
+    "showMessageTime": true,
+    "showActivityTime": true,
+    "showDateSeparators": true
+  },
+  "sidebar": {
+    "defaultDesktopState": "expanded",
+    "defaultMobileState": "closed",
+    "groupConversationsByDate": true,
+    "sortOrder": "newest_first"
+  }
+}

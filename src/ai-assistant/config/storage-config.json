@@ -1,5 +1,8 @@
 {
-  "key": "mjz_ai_conversations",
+  "key": "mjz_ai_conversations_v1",
+  "legacyKey": "mjz_ai_conversations",
   "version": 1,
+  "settingsKey": "mjz_ai_settings",
+  "languageKey": "mjz_ai_language",
   "maxMessages": 100
 }
