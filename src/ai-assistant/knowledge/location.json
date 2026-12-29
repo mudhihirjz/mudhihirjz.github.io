@@ -1,0 +1,20 @@
+{
+  "location": {
+    "country": "Tanzania",
+    "region": null,
+    "city": null,
+    "residential_area": null,
+    "public_location": null,
+    "privacy": {
+      "share_exact_residential_address": false,
+      "share_city": true,
+      "share_country": true
+    }
+  },
+  "availability": {
+    "based_in": null,
+    "open_to_internships": null,
+    "open_to_remote_work": null,
+    "open_to_collaboration": null
+  }
+}

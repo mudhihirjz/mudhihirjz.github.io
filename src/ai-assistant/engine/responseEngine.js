@@ -163,6 +163,26 @@ function formatProjects(projectData, language) {
     .join(' ');
 }
 
+function formatLocation(location, language) {
+  const data = location?.location;
+  if (!data) {
+    return language === 'sw' ? 'Tanzania' : 'Tanzania';
+  }
+
+  const privacy = data.privacy ?? {};
+  const parts = [];
+  if (privacy.share_country !== false && data.country) {
+    parts.push(data.country);
+  }
+  if (privacy.share_city && data.city) {
+    parts.push(data.city);
+  } else if (privacy.share_city && data.public_location) {
+    parts.push(data.public_location);
+  }
+
+  return parts.join(', ');
+}
+
 function formatPublicContacts(contacts, language) {
   const contact = contacts.contact;
   const details = [];
@@ -200,7 +220,10 @@ function formatPublicContacts(contacts, language) {
   } else {
     unavailableDetails.push(label.linkedin);
   }
-  if (contact.whatsapp.visibility === 'public' && (contact.whatsapp.number || contact.whatsapp.url)) {
+  if (
+    ['public', 'confirmed'].includes(contact.whatsapp.visibility)
+    && (contact.whatsapp.number || contact.whatsapp.url)
+  ) {
     details.push(`${label.whatsapp}: ${contact.whatsapp.number ?? contact.whatsapp.url}`);
   } else {
     unavailableDetails.push(label.whatsapp);
@@ -232,6 +255,9 @@ function formatAvailability(status, language) {
   if (status === 'pending_confirmation') {
     return language === 'sw' ? 'bado haijathibitishwa' : 'not yet confirmed';
   }
+  if (status === 'confirmed') {
+    return language === 'sw' ? 'imethibitishwa' : 'confirmed';
+  }
   return status;
 }
 
@@ -247,6 +273,7 @@ export function generateResponse({
   projects,
   skills,
   interests,
+  location,
   conversationCount = 0,
 }) {
   if (recognition.needsClarification) {
@@ -290,6 +317,7 @@ export function generateResponse({
         ? 'Alipata Form Six Division I, points 8; anaendelea kuthibitishwa masomo ya juu.'
         : 'He completed Form Six with Division I and 8 points; his current higher education is SUZA BSc Computer Science.')
       : '',
+    country: formatLocation(location, language),
   };
 
   if (recognition.intent === 'skills' || recognition.intent === 'technology') {

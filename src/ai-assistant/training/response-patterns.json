@@ -74,6 +74,14 @@
         "Mudhihir JZ ni {careerGoal}. Mwelekeo wake ulio na taarifa ni {professionalFocus}. {educationSummary}"
       ]
     },
+    "location": {
+      "en": [
+        "Mudhihir JZ is from {country}. I don't share an exact residential address or city/region details that have not been confirmed."
+      ],
+      "sw": [
+        "Mudhihir JZ anatoka {country}. Sishiriki anwani kamili ya makazi wala jiji/mkoa ambao haujathibitishwa."
+      ]
+    },
     "ambiguous": {
       "en": "Could you clarify what you mean so I can answer accurately?",
       "sw": "Unaweza kufafanua unachomaanisha ili nijibu kwa usahihi?"

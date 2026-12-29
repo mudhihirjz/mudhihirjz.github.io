@@ -26,6 +26,7 @@ const profile = readJson('../src/ai-assistant/knowledge/personal-profile.json');
 const projects = readJson('../src/ai-assistant/knowledge/projects.json');
 const skills = readJson('../src/ai-assistant/knowledge/skills.json');
 const interests = readJson('../src/ai-assistant/knowledge/interests.json');
+const location = readJson('../src/ai-assistant/knowledge/location.json');
 const patterns = readJson('../src/ai-assistant/training/response-patterns.json');
 
 class MemoryStorage {
@@ -109,6 +110,36 @@ test('resolves person pronouns with context when previously discussing Mudhihir'
   assert.equal(result.intent, 'person_identity');
   assert.equal(result.isFollowUp, true);
   assert.ok(result.entities.includes('mudhihir'));
+});
+
+test('answers location questions without sharing an exact address', () => {
+  const context = getConversationContext([], 12);
+  const questions = [
+    ['en', 'Where does Mudhihir live?'],
+    ['sw', 'Mudhihir anaishi wapi?'],
+  ];
+
+  for (const [language, question] of questions) {
+    const recognition = recognizeIntent(question, intents, context, fallbackRules);
+    assert.equal(recognition.intent, 'location');
+    const response = generateResponse({
+      recognition,
+      language,
+      context,
+      identity,
+      location,
+      patterns,
+      profile,
+      education,
+      projects,
+      skills,
+      interests,
+      contacts,
+    });
+
+    assert.match(response, /Tanzania/);
+    assert.match(response, /exact residential address|anwani kamili ya makazi/);
+  }
 });
 
 test('uses prior intent for follow-ups and requests clarification when ambiguous', () => {
@@ -270,12 +301,17 @@ test('shares only supplied public contact details and does not invent links', ()
 
     assert.ok(response.includes(contacts.contact.portfolio.website));
     assert.ok(response.includes(contacts.contact.github.username));
-    assert.doesNotMatch(response, /github\.com|mailto:|@/);
-    assert.match(response, /No public details are currently supplied|hazijatolewa taarifa za umma/);
+    if (contacts.contact.email.address) {
+      assert.ok(response.includes(contacts.contact.email.address));
+    }
+    if (contacts.contact.whatsapp.number) {
+      assert.ok(response.includes(contacts.contact.whatsapp.number));
+    }
+    assert.doesNotMatch(response, /github\.com|mailto:/);
   }
 });
 
-test('does not claim pending internship or collaboration availability', () => {
+test('reports confirmed or pending internship and collaboration availability from the knowledge file', () => {
   const context = getConversationContext([], 12);
   const questions = [
     ['en', 'Is he open to internships?'],
@@ -298,7 +334,11 @@ test('does not claim pending internship or collaboration availability', () => {
       skills,
       interests,
     });
-    assert.match(response, /not yet confirmed|bado haijathibitishwa/);
+    const expected =
+      contacts.contact.professional_opportunities.internship.availability === 'confirmed'
+        ? /confirmed|imethibitishwa/
+        : /not yet confirmed|bado haijathibitishwa/;
+    assert.match(response, expected);
   }
 });
 

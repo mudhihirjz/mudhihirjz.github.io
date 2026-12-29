@@ -7,6 +7,7 @@ import contacts from '../knowledge/contacts.json';
 import education from '../knowledge/education.json';
 import identity from '../knowledge/identity.json';
 import interests from '../knowledge/interests.json';
+import location from '../knowledge/location.json';
 import personalProfile from '../knowledge/personal-profile.json';
 import projects from '../knowledge/projects.json';
 import skills from '../knowledge/skills.json';
@@ -132,6 +133,7 @@ function ChatbotFullView({ onClose }) {
       projects,
       skills,
       interests,
+      location,
       conversationCount: messages.filter((item) => item.role === 'assistant').length,
     });
     const timestamp = new Date().toISOString();
