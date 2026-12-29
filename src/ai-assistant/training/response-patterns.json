@@ -44,18 +44,18 @@
     },
     "skills": {
       "en": [
-        "The portfolio currently lists these topics: {topics}. {proficiencyStatus} I can't claim a proficiency level."
+        "The portfolio currently lists these topics: {topics}. The programming languages and their listed levels are: {programmingLanguages}. {proficiencyStatus}"
       ],
       "sw": [
-        "Portfolio kwa sasa inaorodhesha mada hizi: {topics}. {proficiencyStatus} Kwa hiyo siwezi kudai kiwango cha ujuzi."
+        "Portfolio kwa sasa inaorodhesha mada hizi: {topics}. Lugha za programu na viwango vilivyoainishwa ni: {programmingLanguages}. {proficiencyStatus}"
       ]
     },
     "technology": {
       "en": [
-        "The portfolio lists these technology-related topics: {topics}. {proficiencyStatus}"
+        "The portfolio lists these technology-related topics: {topics}. The programming languages and their listed levels are: {programmingLanguages}. {proficiencyStatus}"
       ],
       "sw": [
-        "Portfolio inaorodhesha mada hizi zinazohusiana na teknolojia: {topics}. {proficiencyStatus}"
+        "Portfolio inaorodhesha mada hizi zinazohusiana na teknolojia: {topics}. Lugha za programu na viwango vilivyoainishwa ni: {programmingLanguages}. {proficiencyStatus}"
       ]
     },
     "interests": {
@@ -68,10 +68,10 @@
     },
     "education": {
       "en": [
-        "His previously shared Advanced Level record is {academicHistory}. His A-Level school is not specified. He previously selected {universityInterests} for BSc Computer Science. These selections do not confirm admission or enrollment; his higher-education status is pending confirmation."
+        "His previously shared Advanced Level record is {academicHistory}. Higher education: {higherEducationStatus}."
       ],
       "sw": [
-        "Taarifa ya Advanced Level aliyowahi kutoa ni {academicHistory}. Jina la shule ya A-Level halikutolewa. Hapo awali alichagua {universityInterests} kwa programu ya BSc Computer Science. Uchaguzi huu hauthibitishi kupokelewa au kujiunga; hali ya elimu yake ya juu bado inasubiri uthibitisho."
+        "Taarifa ya Advanced Level aliyowahi kutoa ni {academicHistory}. Elimu yake ya juu: {higherEducationStatus}."
       ]
     },
     "projects": {
@@ -92,10 +92,10 @@
     },
     "programming": {
       "en": [
-        "I'm a local, rule-based portfolio assistant, not a general-purpose coding model. I can share the programming topics listed on this portfolio: {topics}."
+        "I'm a local, rule-based portfolio assistant, not a general-purpose coding model. The listed programming languages and levels are: {programmingLanguages}."
       ],
       "sw": [
-        "Mimi ni msaidizi wa portfolio anayetumia kanuni za ndani, si modeli ya jumla ya kutengeneza code. Naweza kutaja mada za programming zilizo kwenye portfolio: {topics}."
+        "Mimi ni msaidizi wa portfolio anayetumia kanuni za ndani, si modeli ya jumla ya kutengeneza code. Lugha za programu na viwango vilivyoainishwa ni: {programmingLanguages}."
       ]
     },
     "portfolio_navigation": {

@@ -123,7 +123,7 @@ test('career responses interpolate the localized goal instead of the profile obj
   }
 });
 
-test('answers education questions without implying university admission', () => {
+test('answers education questions using current study status without inventing details', () => {
   const context = getConversationContext([], 12);
   const questions = [
     ['en', 'What are his Form Six results?'],
@@ -146,14 +146,34 @@ test('answers education questions without implying university admission', () => 
     });
 
     assert.match(response, /Form Six/);
+    assert.match(response, /Sokoine Memorial Secondary School/);
+    assert.match(response, /2025/);
     assert.match(response, /EGM/);
     assert.match(response, /Division I/);
     assert.match(response, /SUZA/);
-    assert.match(response, /IAA/);
-    assert.match(response, /RUCU/);
     assert.match(response, /BSc Computer Science/);
     assert.match(response, /8 points|pointi 8/);
-    assert.match(response, /do not confirm admission or enrollment|hauthibitishi kupokelewa au kujiunga/);
+    assert.match(response, /currently studying|kwa sasa anasoma/);
+
+    const pendingEducation = structuredClone(education);
+    pendingEducation.education.higher_education = {
+      institution: null,
+      programme: null,
+      enrollment_status: 'pending_confirmation',
+      start_year: null,
+    };
+    const pendingResponse = generateResponse({
+      recognition,
+      language,
+      context,
+      identity,
+      education: pendingEducation,
+      patterns,
+      profile,
+      skills,
+      interests,
+    });
+    assert.match(pendingResponse, /not confirmed yet|bado haijathibitishwa/);
   }
 });
 
@@ -193,6 +213,36 @@ test('answers learning and professional-interest questions using the supplied pr
     });
     assert.ok(professionalInterestsResponse.includes(profile.professional_interests[0]));
     assert.ok(professionalInterestsResponse.includes(profile.professional_interests.at(-1)));
+  }
+});
+
+test('answers programming-language questions with the listed learning levels', () => {
+  const context = getConversationContext([], 12);
+  const questions = [
+    ['en', 'Which programming languages is he learning?'],
+    ['sw', 'Anajifunza lugha gani za programu?'],
+  ];
+
+  for (const [language, question] of questions) {
+    const recognition = recognizeIntent(question, intents, context, fallbackRules);
+    assert.equal(recognition.intent, 'skills');
+    const response = generateResponse({
+      recognition,
+      language,
+      context,
+      identity,
+      education,
+      patterns,
+      profile,
+      skills,
+      interests,
+    });
+
+    for (const item of skills.programming_languages) {
+      assert.ok(response.includes(item.name));
+    }
+    assert.match(response, /learning|anazijifunza/);
+    assert.match(response, /other listed topics are not specified|mada nyingine .*havijabainishwa/);
   }
 });
 

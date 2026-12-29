@@ -1,4 +1,18 @@
 {
+  "programming_languages": [
+    {
+      "name": "Java",
+      "level": "learning"
+    },
+    {
+      "name": "JavaScript",
+      "level": "learning"
+    },
+    {
+      "name": "C++",
+      "level": "learning"
+    }
+  ],
   "topics_displayed": [
     "Programming",
     "Spring Boot",
@@ -8,7 +22,7 @@
     "Learning"
   ],
   "proficiency_status": {
-    "en": "The portfolio does not specify which ones are mastered, being learned, or areas of interest.",
-    "sw": "Portfolio haielezi zipi amezimudu, anazojifunza, au zinazomvutia."
+    "en": "Proficiency levels for the other listed topics are not specified.",
+    "sw": "Viwango vya umahiri kwa mada nyingine vilivyoorodheshwa havijabainishwa."
   }
 }

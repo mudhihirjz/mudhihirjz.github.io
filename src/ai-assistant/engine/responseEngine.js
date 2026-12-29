@@ -16,6 +16,10 @@ function formatAcademicHistory(history, language) {
     .map((record) => {
       const details = [
         `${record.qualification} (${record.level})`,
+        record.institution,
+        Number.isInteger(record.year_completed) && (language === 'sw'
+          ? `alihitimu mwaka ${record.year_completed}`
+          : `completed in ${record.year_completed}`),
         record.combination && (language === 'sw'
           ? `combination ya ${record.combination}`
           : `${record.combination} combination`),
@@ -32,10 +36,43 @@ function formatAcademicHistory(history, language) {
     .join('; ');
 }
 
-function formatUniversityInterests(universities) {
-  return universities
-    .filter((university) => university.status === 'previously_selected')
-    .map((university) => `${university.institution} (${university.programme})`)
+function formatHigherEducation(higherEducation, language) {
+  if (
+    higherEducation.enrollment_status === 'currently_studying'
+    && higherEducation.institution
+    && higherEducation.programme
+  ) {
+    if (language === 'sw') {
+      const startYear = Number.isInteger(higherEducation.start_year)
+        ? ` tangu mwaka ${higherEducation.start_year}`
+        : '';
+      return `kwa sasa anasoma ${higherEducation.programme} katika ${higherEducation.institution}${startYear}`;
+    }
+
+    const startYear = Number.isInteger(higherEducation.start_year)
+      ? `, starting in ${higherEducation.start_year}`
+      : '';
+    return `currently studying ${higherEducation.programme} at ${higherEducation.institution}${startYear}`;
+  }
+
+  return language === 'sw'
+    ? 'bado haijathibitishwa'
+    : 'not confirmed yet';
+}
+
+function formatProgrammingLanguages(languages, language) {
+  const levels = new Map();
+  for (const { name, level } of languages) {
+    levels.set(level, [...(levels.get(level) ?? []), name]);
+  }
+
+  return [...levels.entries()]
+    .map(([level, names]) => {
+      const localizedLevel = level === 'learning' && language === 'sw'
+        ? 'anazijifunza'
+        : level;
+      return `${names.join(', ')} (${localizedLevel})`;
+    })
     .join('; ');
 }
 
@@ -74,8 +111,17 @@ export function generateResponse({
         ? profile.professional_title.value
         : profile.portfolio_title,
     professionalFocus: profile.professional_focus[language],
-    learningTopics: profile.current_learning.join(', '),
+    learningTopics: [...new Set([
+      ...profile.current_learning,
+      ...skills.programming_languages
+        .filter((item) => item.level === 'learning')
+        .map((item) => item.name),
+    ])].join(', '),
     professionalInterests: profile.professional_interests.join(', '),
+    programmingLanguages: formatProgrammingLanguages(
+      skills.programming_languages,
+      language,
+    ),
     proficiencyStatus: skills.proficiency_status[language],
     topics: '',
     transparency: identity.assistant.transparency,
@@ -92,9 +138,10 @@ export function generateResponse({
       education.education.academic_history,
       language,
     ) || (language === 'sw' ? 'hakuna rekodi zilizowahi kutolewa' : 'no previously shared record');
-    values.universityInterests = formatUniversityInterests(
-      education.education.university_interests,
-    ) || (language === 'sw' ? 'hakuna chuo kilichochaguliwa kilichorekodiwa' : 'no selected institutions on record');
+    values.higherEducationStatus = formatHigherEducation(
+      education.education.higher_education,
+      language,
+    );
   }
 
   const pattern = patterns.responses[recognition.intent];
