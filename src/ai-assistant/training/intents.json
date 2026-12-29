@@ -79,9 +79,9 @@
   },
   {
     "id": "projects",
-    "phrases": ["what projects", "which projects", "tell me about his projects", "his projects", "miradi yake", "miradi gani"],
-    "keywords": ["project", "projects", "built", "building", "work", "miradi", "mradi"],
-    "examples": ["What projects has Mudhihir built?", "Niambie kuhusu miradi yake"]
+    "phrases": ["what projects", "which projects", "tell me about his projects", "his projects", "what is kilivolabs", "tell me about kilivolabs", "what does kilivolabs do", "who founded kilivolabs", "miradi yake", "miradi gani", "kilivolabs ni nini", "niambie kuhusu kilivolabs", "kilivolabs inafanya nini", "mradi wa kilivolabs"],
+    "keywords": ["project", "projects", "built", "building", "work", "miradi", "mradi", "kilivolabs"],
+    "examples": ["What projects has Mudhihir built?", "Tell me about KilivoLabs", "Niambie kuhusu miradi yake", "KilivoLabs ni nini?"]
   },
   {
     "id": "career",
@@ -91,9 +91,9 @@
   },
   {
     "id": "interests",
-    "phrases": ["what are his interests", "what is he interested in", "his interests", "mambo anayopenda", "anapenda nini"],
-    "keywords": ["interests", "interested", "hobbies", "likes", "anapenda", "anayopenda"],
-    "examples": ["What is Mudhihir interested in?", "Mudhihir anapenda nini?"]
+    "phrases": ["what are his interests", "what is he interested in", "his interests", "technology interests", "software engineering interests", "personal growth interests", "mambo anayopenda", "anapenda nini", "maslahi yake ni yapi", "anavutiwa na nini"],
+    "keywords": ["interests", "interested", "hobbies", "likes", "anapenda", "anayopenda", "maslahi", "anavutiwa"],
+    "examples": ["What is Mudhihir interested in?", "Mudhihir anapenda nini?", "Maslahi yake ni yapi?"]
   },
   {
     "id": "contact",

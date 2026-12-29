@@ -60,10 +60,10 @@
     },
     "interests": {
       "en": [
-        "The portfolio displays these areas of interest: {topics}."
+        "His interests include these areas: {categorizedInterests}. The portfolio also displays: {topics}."
       ],
       "sw": [
-        "Portfolio inaonyesha maeneo haya ya kuvutiwa: {topics}."
+        "Maslahi yake yanajumuisha maeneo haya: {categorizedInterests}. Portfolio pia inaonyesha: {topics}."
       ]
     },
     "education": {
@@ -76,10 +76,10 @@
     },
     "projects": {
       "en": [
-        "I don't have verified project details for Mudhihir JZ yet."
+        "Public projects: {projectDetails}"
       ],
       "sw": [
-        "Bado sina maelezo yaliyothibitishwa kuhusu miradi ya Mudhihir JZ."
+        "Miradi ya umma: {projectDetails}"
       ]
     },
     "contact": {

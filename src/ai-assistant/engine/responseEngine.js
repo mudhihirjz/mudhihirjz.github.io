@@ -107,6 +107,19 @@ function formatSkillCategories(skills, language) {
     .join('; ');
 }
 
+function formatInterestCategories(interests, language) {
+  const categories = [
+    ['technology', { en: 'Technology', sw: 'Teknolojia' }],
+    ['software_engineering', { en: 'Software engineering', sw: 'Uhandisi wa programu' }],
+    ['personal_growth', { en: 'Personal growth', sw: 'Maendeleo binafsi' }],
+  ];
+
+  return categories
+    .filter(([key]) => Array.isArray(interests.interests[key]))
+    .map(([key, labels]) => `${labels[language]}: ${interests.interests[key].join(', ')}`)
+    .join('; ');
+}
+
 function getLearningSkills(skills) {
   const categories = [
     'programming_languages',
@@ -125,6 +138,31 @@ function getLearningSkills(skills) {
   ));
 }
 
+function formatProjects(projectData, language) {
+  return projectData.projects
+    .filter((project) => project.visibility === 'public')
+    .map((project) => {
+      const type = project.featured
+        ? language === 'sw' ? 'mradi maalum' : 'featured project'
+        : project.type;
+      const description = language === 'sw'
+        ? project.description_sw ?? project.description
+        : project.description;
+      const role = language === 'sw' && project.role === 'Founder / Developer'
+        ? 'Mwanzilishi / Msanidi'
+        : project.role;
+      const status = language === 'sw' && project.status === 'experimental'
+        ? 'ya majaribio'
+        : project.status;
+      const labels = language === 'sw'
+        ? { role: 'Jukumu', technologies: 'Teknolojia', status: 'Hali' }
+        : { role: 'Role', technologies: 'Technologies', status: 'Status' };
+
+      return `${project.name} (${type}): ${description} ${labels.role}: ${role}; ${labels.technologies}: ${project.technologies.join(', ')}; ${labels.status}: ${status}`;
+    })
+    .join(' ');
+}
+
 export function generateResponse({
   recognition,
   language,
@@ -133,6 +171,7 @@ export function generateResponse({
   patterns,
   profile,
   education,
+  projects,
   skills,
   interests,
   conversationCount = 0,
@@ -179,6 +218,7 @@ export function generateResponse({
     values.topics = skills.topics_displayed.join(', ');
   } else if (recognition.intent === 'interests') {
     values.topics = interests.topics_displayed.join(', ');
+    values.categorizedInterests = formatInterestCategories(interests, language);
   } else if (recognition.intent === 'programming') {
     values.topics = skills.topics_displayed.join(', ');
   } else if (recognition.intent === 'education') {
@@ -190,6 +230,9 @@ export function generateResponse({
       education.education.higher_education,
       language,
     );
+  } else if (recognition.intent === 'projects') {
+    values.projectDetails = formatProjects(projects, language)
+      || (language === 'sw' ? 'hakuna miradi ya umma iliyoorodheshwa' : 'no public projects are listed');
   }
 
   const pattern = patterns.responses[recognition.intent];

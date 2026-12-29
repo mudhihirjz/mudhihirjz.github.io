@@ -7,6 +7,7 @@ import education from '../knowledge/education.json';
 import identity from '../knowledge/identity.json';
 import interests from '../knowledge/interests.json';
 import personalProfile from '../knowledge/personal-profile.json';
+import projects from '../knowledge/projects.json';
 import skills from '../knowledge/skills.json';
 import fallbackRules from '../training/fallback-rules.json';
 import intents from '../training/intents.json';
@@ -124,6 +125,7 @@ function ChatbotFullView({ onClose }) {
       education,
       patterns: responsePatterns,
       profile: personalProfile,
+      projects,
       skills,
       interests,
       conversationCount: messages.filter((item) => item.role === 'assistant').length,

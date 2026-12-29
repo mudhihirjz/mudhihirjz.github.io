@@ -22,6 +22,7 @@ const fallbackRules = readJson('../src/ai-assistant/training/fallback-rules.json
 const education = readJson('../src/ai-assistant/knowledge/education.json');
 const identity = readJson('../src/ai-assistant/knowledge/identity.json');
 const profile = readJson('../src/ai-assistant/knowledge/personal-profile.json');
+const projects = readJson('../src/ai-assistant/knowledge/projects.json');
 const skills = readJson('../src/ai-assistant/knowledge/skills.json');
 const interests = readJson('../src/ai-assistant/knowledge/interests.json');
 const patterns = readJson('../src/ai-assistant/training/response-patterns.json');
@@ -177,6 +178,37 @@ test('answers education questions using current study status without inventing d
   }
 });
 
+test('answers public project questions with verified KilivoLabs details', () => {
+  const context = getConversationContext([], 12);
+  const questions = [
+    ['en', 'What is KilivoLabs?'],
+    ['sw', 'KilivoLabs ni nini?'],
+  ];
+
+  for (const [language, question] of questions) {
+    const recognition = recognizeIntent(question, intents, context, fallbackRules);
+    assert.equal(recognition.intent, 'projects');
+    const response = generateResponse({
+      recognition,
+      language,
+      context,
+      identity,
+      education,
+      patterns,
+      profile,
+      projects,
+      skills,
+      interests,
+    });
+
+    assert.match(response, /KilivoLabs/);
+    assert.match(response, /microservices/);
+    assert.match(response, /Java, Spring Boot, PostgreSQL, REST APIs/);
+    assert.match(response, /Founder \/ Developer|Mwanzilishi \/ Msanidi/);
+    assert.match(response, /experimental|ya majaribio/);
+  }
+});
+
 test('answers learning and professional-interest questions using the supplied profile', () => {
   const context = getConversationContext([], 12);
   const questions = [
@@ -213,6 +245,39 @@ test('answers learning and professional-interest questions using the supplied pr
     });
     assert.ok(professionalInterestsResponse.includes(profile.professional_interests[0]));
     assert.ok(professionalInterestsResponse.includes(profile.professional_interests.at(-1)));
+  }
+});
+
+test('answers general-interest questions with categorized profile interests', () => {
+  const context = getConversationContext([], 12);
+  const questions = [
+    ['en', 'What are his interests?'],
+    ['sw', 'Maslahi yake ni yapi?'],
+  ];
+  const categories = ['technology', 'software_engineering', 'personal_growth'];
+
+  for (const [language, question] of questions) {
+    const recognition = recognizeIntent(question, intents, context, fallbackRules);
+    assert.equal(recognition.intent, 'interests');
+    const response = generateResponse({
+      recognition,
+      language,
+      context,
+      identity,
+      education,
+      patterns,
+      profile,
+      projects,
+      skills,
+      interests,
+    });
+
+    for (const category of categories) {
+      for (const topic of interests.interests[category]) {
+        assert.ok(response.includes(topic));
+      }
+    }
+    assert.ok(response.includes(interests.topics_displayed[0]));
   }
 });
 

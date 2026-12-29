@@ -1,0 +1,21 @@
+{
+  "projects": [
+    {
+      "id": "kilivolabs",
+      "name": "KilivoLabs",
+      "type": "Featured Project",
+      "description": "An experimental development lab focused on exploring and building software systems, microservices, REST APIs, and cloud-native backend tools.",
+      "description_sw": "Maabara ya majaribio ya maendeleo inayolenga kuchunguza na kujenga mifumo ya programu, microservices, REST APIs, na zana za backend za cloud-native.",
+      "technologies": [
+        "Java",
+        "Spring Boot",
+        "PostgreSQL",
+        "REST APIs"
+      ],
+      "status": "experimental",
+      "role": "Founder / Developer",
+      "featured": true,
+      "visibility": "public"
+    }
+  ]
+}

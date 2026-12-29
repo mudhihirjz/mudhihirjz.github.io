@@ -1,4 +1,24 @@
 {
+  "interests": {
+    "technology": [
+      "Software Development",
+      "Backend Development",
+      "Software Architecture",
+      "Emerging Technologies"
+    ],
+    "software_engineering": [
+      "Building Software Systems",
+      "Microservices",
+      "REST APIs",
+      "Database Systems",
+      "Desktop Applications"
+    ],
+    "personal_growth": [
+      "Continuous Learning",
+      "Technology Exploration",
+      "Problem Solving"
+    ]
+  },
   "topics_displayed": [
     "Innovation",
     "System Design",
