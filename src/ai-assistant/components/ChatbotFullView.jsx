@@ -165,6 +165,15 @@ function ChatbotFullView({ onClose }) {
     }
   }, [envelope?.activeConversationId, envelope?.conversations, isTyping, isStreaming]);
 
+  useEffect(() => {
+    const desktopQuery = window.matchMedia('(min-width: 681px)');
+    function syncSidebarForViewport(event) {
+      setSidebarOpen(event.matches);
+    }
+    desktopQuery.addEventListener('change', syncSidebarForViewport);
+    return () => desktopQuery.removeEventListener('change', syncSidebarForViewport);
+  }, []);
+
   function persistEnvelope(nextEnvelope) {
     try {
       saveChatEnvelope(nextEnvelope, storageConfig);
