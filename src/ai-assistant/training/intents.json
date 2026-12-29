@@ -97,9 +97,15 @@
   },
   {
     "id": "contact",
-    "phrases": ["how can i contact", "contact information", "get in touch", "mawasiliano yake", "nawezaje kuwasiliana"],
-    "keywords": ["contact", "email", "phone", "reach", "touch", "mawasiliano", "barua"],
-    "examples": ["How can I contact Mudhihir?", "Ninawezaje kuwasiliana naye?"]
+    "phrases": ["how can i contact", "how can i contact him", "contact information", "get in touch", "what is his github username", "where is his portfolio", "his website", "mawasiliano yake", "nawezaje kuwasiliana", "nawezaje kuwasiliana naye", "tovuti yake ni ipi", "jina lake la github", "barua pepe yake", "linkedin yake", "whatsapp yake"],
+    "keywords": ["contact", "email", "phone", "reach", "touch", "website", "github", "linkedin", "whatsapp", "mawasiliano", "kuwasiliana", "barua", "tovuti"],
+    "examples": ["How can I contact Mudhihir?", "What is his GitHub username?", "Ninawezaje kuwasiliana naye?"]
+  },
+  {
+    "id": "professional_opportunities",
+    "phrases": ["is he open to internships", "is he accepting interns", "is he open to collaboration", "can i collaborate with him", "internship availability", "ushirikiano wa kazi", "anapatikana kwa internship", "ana nafasi za internship", "tunaweza kushirikiana naye"],
+    "keywords": ["internship", "internships", "intern", "collaborate", "collaboration", "ushirikiano", "internship"],
+    "examples": ["Is Mudhihir available for an internship?", "Can I collaborate with Mudhihir?", "Anapatikana kwa internship?"]
   },
   {
     "id": "technology",

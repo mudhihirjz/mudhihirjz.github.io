@@ -163,6 +163,78 @@ function formatProjects(projectData, language) {
     .join(' ');
 }
 
+function formatPublicContacts(contacts, language) {
+  const contact = contacts.contact;
+  const details = [];
+  const unavailableDetails = [];
+  const label = language === 'sw'
+    ? { website: 'Tovuti', github: 'Jina la GitHub', email: 'Barua pepe', linkedin: 'LinkedIn', whatsapp: 'WhatsApp' }
+    : { website: 'Website', github: 'GitHub username', email: 'Email', linkedin: 'LinkedIn', whatsapp: 'WhatsApp' };
+
+  const publicWebsite = contact.portfolio.visibility === 'public'
+    ? contact.portfolio.website
+    : null;
+  if (publicWebsite) {
+    details.push(`${label.website}: ${publicWebsite}`);
+  }
+  if (contact.github.visibility === 'public' && contact.github.username) {
+    details.push(`${label.github}: ${contact.github.username}`);
+  } else {
+    unavailableDetails.push(label.github);
+  }
+  if (
+    contact.email.visibility === 'public'
+    && contact.email.status !== 'pending'
+    && contact.email.address
+  ) {
+    details.push(`${label.email}: ${contact.email.address}`);
+  } else {
+    unavailableDetails.push(label.email);
+  }
+  if (
+    contact.linkedin.visibility === 'public'
+    && contact.linkedin.status !== 'pending'
+    && contact.linkedin.url
+  ) {
+    details.push(`${label.linkedin}: ${contact.linkedin.url}`);
+  } else {
+    unavailableDetails.push(label.linkedin);
+  }
+  if (contact.whatsapp.visibility === 'public' && (contact.whatsapp.number || contact.whatsapp.url)) {
+    details.push(`${label.whatsapp}: ${contact.whatsapp.number ?? contact.whatsapp.url}`);
+  } else {
+    unavailableDetails.push(label.whatsapp);
+  }
+
+  const unavailableMessage = unavailableDetails.length > 0
+    ? language === 'sw'
+      ? ` Bado hazijatolewa taarifa za umma za ${unavailableDetails.join(', ')}.`
+      : ` No public details are currently supplied for ${unavailableDetails.join(', ')}.`
+    : '';
+  const portfolioInstruction = publicWebsite
+    ? language === 'sw'
+      ? ` Tumia taarifa zinazoonyeshwa kwenye portfolio: ${publicWebsite}`
+      : ` Please use the contact information shown on the portfolio: ${publicWebsite}`
+    : language === 'sw'
+      ? ' Tafadhali angalia portfolio kwa mawasiliano ya umma.'
+      : ' Please check the portfolio for public contact details.';
+
+  if (details.length === 0) {
+    return language === 'sw'
+      ? `Hakuna mawasiliano ya umma yaliyotolewa.${portfolioInstruction}`
+      : `No public contact details are available.${portfolioInstruction}`;
+  }
+
+  return `${details.join('; ')}.${unavailableMessage}${portfolioInstruction}`;
+}
+
+function formatAvailability(status, language) {
+  if (status === 'pending_confirmation') {
+    return language === 'sw' ? 'bado haijathibitishwa' : 'not yet confirmed';
+  }
+  return status;
+}
+
 export function generateResponse({
   recognition,
   language,
@@ -170,6 +242,7 @@ export function generateResponse({
   identity,
   patterns,
   profile,
+  contacts,
   education,
   projects,
   skills,
@@ -233,6 +306,17 @@ export function generateResponse({
   } else if (recognition.intent === 'projects') {
     values.projectDetails = formatProjects(projects, language)
       || (language === 'sw' ? 'hakuna miradi ya umma iliyoorodheshwa' : 'no public projects are listed');
+  } else if (recognition.intent === 'contact') {
+    values.publicContactDetails = formatPublicContacts(contacts, language);
+  } else if (recognition.intent === 'professional_opportunities') {
+    values.internshipAvailability = formatAvailability(
+      contacts.contact.professional_opportunities.internship.availability,
+      language,
+    );
+    values.collaborationAvailability = formatAvailability(
+      contacts.contact.professional_opportunities.collaboration.availability,
+      language,
+    );
   }
 
   const pattern = patterns.responses[recognition.intent];

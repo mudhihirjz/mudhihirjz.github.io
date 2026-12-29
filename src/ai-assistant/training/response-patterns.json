@@ -84,10 +84,18 @@
     },
     "contact": {
       "en": [
-        "I don't have approved contact details in my knowledge base yet. Please use the contact information shown directly on the portfolio."
+        "{publicContactDetails}"
       ],
       "sw": [
-        "Bado sina mawasiliano yaliyoidhinishwa kwenye maarifa yangu. Tafadhali tumia taarifa za mawasiliano zinazoonyeshwa moja kwa moja kwenye portfolio."
+        "{publicContactDetails}"
+      ]
+    },
+    "professional_opportunities": {
+      "en": [
+        "Internship availability: {internshipAvailability}. Collaboration availability: {collaborationAvailability}. Please check the portfolio for any updates."
+      ],
+      "sw": [
+        "Upatikanaji wa internship: {internshipAvailability}. Upatikanaji wa collaboration: {collaborationAvailability}. Tafadhali angalia portfolio kwa taarifa mpya."
       ]
     },
     "programming": {

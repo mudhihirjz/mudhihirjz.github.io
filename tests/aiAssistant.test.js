@@ -19,6 +19,7 @@ function readJson(path) {
 const intents = readJson('../src/ai-assistant/training/intents.json');
 const languageRules = readJson('../src/ai-assistant/training/language-rules.json');
 const fallbackRules = readJson('../src/ai-assistant/training/fallback-rules.json');
+const contacts = readJson('../src/ai-assistant/knowledge/contacts.json');
 const education = readJson('../src/ai-assistant/knowledge/education.json');
 const identity = readJson('../src/ai-assistant/knowledge/identity.json');
 const profile = readJson('../src/ai-assistant/knowledge/personal-profile.json');
@@ -206,6 +207,64 @@ test('answers public project questions with verified KilivoLabs details', () => 
     assert.match(response, /Java, Spring Boot, PostgreSQL, REST APIs/);
     assert.match(response, /Founder \/ Developer|Mwanzilishi \/ Msanidi/);
     assert.match(response, /experimental|ya majaribio/);
+  }
+});
+
+test('shares only supplied public contact details and does not invent links', () => {
+  const context = getConversationContext([], 12);
+  const questions = [
+    ['en', 'How can I contact him?'],
+    ['sw', 'Nawezaje kuwasiliana naye?'],
+  ];
+
+  for (const [language, question] of questions) {
+    const recognition = recognizeIntent(question, intents, context, fallbackRules);
+    assert.equal(recognition.intent, 'contact');
+    const response = generateResponse({
+      recognition,
+      language,
+      context,
+      contacts,
+      identity,
+      education,
+      patterns,
+      profile,
+      projects,
+      skills,
+      interests,
+    });
+
+    assert.ok(response.includes(contacts.contact.portfolio.website));
+    assert.ok(response.includes(contacts.contact.github.username));
+    assert.doesNotMatch(response, /github\.com|mailto:|@/);
+    assert.match(response, /No public details are currently supplied|hazijatolewa taarifa za umma/);
+  }
+});
+
+test('does not claim pending internship or collaboration availability', () => {
+  const context = getConversationContext([], 12);
+  const questions = [
+    ['en', 'Is he open to internships?'],
+    ['sw', 'Anapatikana kwa internship?'],
+  ];
+
+  for (const [language, question] of questions) {
+    const recognition = recognizeIntent(question, intents, context, fallbackRules);
+    assert.equal(recognition.intent, 'professional_opportunities');
+    const response = generateResponse({
+      recognition,
+      language,
+      context,
+      contacts,
+      identity,
+      education,
+      patterns,
+      profile,
+      projects,
+      skills,
+      interests,
+    });
+    assert.match(response, /not yet confirmed|bado haijathibitishwa/);
   }
 });
 

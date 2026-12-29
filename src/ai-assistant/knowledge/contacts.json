@@ -1,0 +1,42 @@
+{
+  "contact": {
+    "portfolio": {
+      "website": "https://mudhihirjz.github.io",
+      "visibility": "public"
+    },
+    "github": {
+      "username": "mudhihirjz",
+      "url": null,
+      "visibility": "public"
+    },
+    "email": {
+      "address": null,
+      "visibility": "public",
+      "status": "pending"
+    },
+    "linkedin": {
+      "url": null,
+      "visibility": "public",
+      "status": "pending"
+    },
+    "whatsapp": {
+      "number": null,
+      "url": null,
+      "visibility": "pending"
+    },
+    "professional_opportunities": {
+      "internship": {
+        "availability": "pending_confirmation"
+      },
+      "collaboration": {
+        "availability": "pending_confirmation"
+      }
+    }
+  },
+  "response_guidelines": {
+    "only_share_public_contacts": true,
+    "never_invent_contact_details": true,
+    "never_generate_fake_contact_links": true,
+    "direct_visitors_to_portfolio": true
+  }
+}
