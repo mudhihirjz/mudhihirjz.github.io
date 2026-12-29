@@ -49,8 +49,8 @@
   },
   {
     "id": "person_identity",
-    "phrases": ["who is mudhihir", "tell me about mudhihir", "who is he", "what does he do", "what is his background", "who is this person", "mudhihir ni nani", "niambie kuhusu mudhihir", "yeye ni nani", "anafanya nini"],
-    "keywords": ["mudhihir", "background", "he", "him", "his", "yeye", "anafanya", "nani"],
+    "phrases": ["who is mudhihir", "where mudhihir lives", "tell me about mudhihir", "who is he", "what does he do", "what is his background", "who is this person", "mudhihir ni nani", "niambie kuhusu mudhihir", "yeye ni nani", "anafanya nini"],
+    "keywords": ["mudhihir", "background","lives","live", "he", "him", "his", "yeye", "anafanya", "nani"],
     "examples": ["Who is Mudhihir?", "Tell me about Mudhihir JZ", "Who is he?", "Mudhihir ni nani?", "Yeye ni nani?"]
   },
   {
