@@ -1,0 +1,113 @@
+[
+  {
+    "id": "greeting",
+    "phrases": ["hello", "hi", "hey", "how are you", "habari", "habari yako", "hujambo", "mambo", "vipi", "uko aje"],
+    "keywords": ["hello", "hi", "hey", "habari", "hujambo", "mambo", "vipi", "salama", "aje"],
+    "examples": ["Hello, how are you?", "How are you?", "Habari yako?", "Mambo vipi?"]
+  },
+  {
+    "id": "identity",
+    "phrases": [
+      "who are you",
+      "who is mudhihir",
+      "tell me about mudhihir",
+      "what is your name",
+      "wewe ni nani",
+      "mimi ni nani",
+      "mnahusu nani",
+      "niambie kuhusu mudhihir"
+    ],
+    "keywords": ["who", "name", "assistant", "represent", "mudhihir", "nani", "kuhusu"],
+    "examples": [
+      "Who is Mudhihir?",
+      "Tell me about Mudhihir JZ",
+      "Who are you representing?",
+      "Wewe ni nani?",
+      "Niambie kuhusu Mudhihir"
+    ]
+  },
+  {
+    "id": "education",
+    "phrases": ["educational background", "where did he study", "what did he study", "his education", "about his education", "elimu yake", "kuhusu elimu", "alisoma wapi"],
+    "keywords": ["education", "school", "study", "studied", "college", "university", "elimu", "shule", "alisoma"],
+    "examples": ["What is Mudhihir's educational background?", "Mudhihir alisoma wapi?"]
+  },
+  {
+    "id": "skills",
+    "phrases": [
+      "what skills",
+      "which skills",
+      "what technologies",
+      "which technologies",
+      "technical skills",
+      "his skills",
+      "about his skills",
+      "what is he learning",
+      "ujuzi gani",
+      "teknolojia gani",
+      "anajifunza nini"
+    ],
+    "keywords": ["skills", "technology", "technologies", "framework", "database", "programming", "ujuzi", "teknolojia", "anajifunza"],
+    "examples": ["What technologies does Mudhihir use?", "What is he learning?", "Mudhihir ana ujuzi gani?"]
+  },
+  {
+    "id": "projects",
+    "phrases": ["what projects", "which projects", "tell me about his projects", "his projects", "miradi yake", "miradi gani"],
+    "keywords": ["project", "projects", "built", "building", "work", "miradi", "mradi"],
+    "examples": ["What projects has Mudhihir built?", "Niambie kuhusu miradi yake"]
+  },
+  {
+    "id": "career",
+    "phrases": ["career goal", "career aspiration", "what does he want to become", "what is his goal", "malengo ya kazi", "anataka kuwa nani"],
+    "keywords": ["career", "goal", "aspiration", "become", "backend", "developer", "malengo", "kazi", "anataka"],
+    "examples": ["What is Mudhihir's career goal?", "Anataka kuwa developer wa aina gani?"]
+  },
+  {
+    "id": "interests",
+    "phrases": ["what are his interests", "what is he interested in", "his interests", "mambo anayopenda", "anapenda nini"],
+    "keywords": ["interests", "interested", "hobbies", "likes", "anapenda", "anayopenda"],
+    "examples": ["What is Mudhihir interested in?", "Mudhihir anapenda nini?"]
+  },
+  {
+    "id": "contact",
+    "phrases": ["how can i contact", "contact information", "get in touch", "mawasiliano yake", "nawezaje kuwasiliana"],
+    "keywords": ["contact", "email", "phone", "reach", "touch", "mawasiliano", "barua"],
+    "examples": ["How can I contact Mudhihir?", "Ninawezaje kuwasiliana naye?"]
+  },
+  {
+    "id": "technology",
+    "phrases": ["what technology", "which technology", "technology topics", "teknolojia anazotumia"],
+    "keywords": ["technology", "technologies", "framework", "database", "api", "teknolojia"],
+    "examples": ["What technology is listed on the portfolio?", "Tell me about the technologies"]
+  },
+  {
+    "id": "programming",
+    "phrases": ["programming question", "help me code", "coding help", "msaada wa coding", "swali la programming"],
+    "keywords": ["programming", "coding", "code", "debug", "algorithm", "programu"],
+    "examples": ["Can you help me with a coding question?", "Nisaidie kwenye programming"]
+  },
+  {
+    "id": "portfolio_navigation",
+    "phrases": ["navigate the portfolio", "help me find", "what is on this portfolio", "sehemu gani zipo"],
+    "keywords": ["portfolio", "navigate", "find", "page", "section", "sehemu"],
+    "examples": ["Help me navigate the portfolio", "What information is on this page?"]
+  },
+  {
+    "id": "thanks",
+    "phrases": ["thank you", "thanks", "asante", "ahsante"],
+    "keywords": ["thanks", "thank", "asante", "ahsante"],
+    "examples": ["Thank you for the information", "Asante kwa msaada"]
+  },
+  {
+    "id": "goodbye",
+    "phrases": ["goodbye", "bye", "see you", "kwa heri", "tutaonana"],
+    "keywords": ["goodbye", "bye", "later", "heri", "tutaonana"],
+    "examples": ["Goodbye", "Kwa heri"]
+  },
+  {
+    "id": "follow_up",
+    "phrases": ["what about that", "and what about", "tell me more", "can you explain more", "na hiyo je", "vipi kuhusu hilo", "endelea kueleza"],
+    "keywords": ["more", "that", "those", "it", "hiyo", "hilo", "huyo", "zaidi"],
+    "examples": ["What about that?", "Can you tell me more?", "Na hiyo je?"]
+  }
+]

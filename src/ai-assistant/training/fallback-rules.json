@@ -1,0 +1,12 @@
+{
+  "confidence": {
+    "high": 0.75,
+    "medium": 0.45
+  },
+  "behavior": {
+    "high": "answer",
+    "medium": "clarify",
+    "low": "fallback",
+    "follow_up_requires_context": true
+  }
+}

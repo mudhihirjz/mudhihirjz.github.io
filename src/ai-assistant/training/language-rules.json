@@ -1,0 +1,16 @@
+{
+  "default": "en",
+  "en": [
+    "hello", "please", "what", "who", "where", "when", "why", "how", "tell", "about",
+    "does", "did", "can", "could", "would", "is", "are", "the", "your", "you", "his",
+    "thanks", "thank", "goodbye", "bye", "which", "and", "me", "developer", "portfolio",
+    "skills", "project", "projects", "technology", "backend", "education", "contact"
+  ],
+  "sw": [
+    "habari", "hujambo", "mambo", "vipi", "nani", "nini", "wapi", "lini", "kwa",
+    "kuhusu", "yake", "yako", "yangu", "wewe", "mimi", "ana", "alisoma", "niambie",
+    "naomba", "tafadhali", "asante", "ahsante", "hiyo", "hilo", "huyo", "je",
+    "anapenda", "anataka", "nisaidie", "endelea", "zaidi", "gani", "unataka", "nataka",
+    "zake", "kwenye", "unaweza", "nime", "ndiyo", "hapana", "karibu"
+  ]
+}

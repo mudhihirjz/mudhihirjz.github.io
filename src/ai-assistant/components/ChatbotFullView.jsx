@@ -1,0 +1,176 @@
+import { useEffect, useRef, useState } from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faArrowLeft, faRobot, faTrashCan } from '@fortawesome/free-solid-svg-icons';
+import assistantConfig from '../config/assistant-config.json';
+import storageConfig from '../config/storage-config.json';
+import identity from '../knowledge/identity.json';
+import interests from '../knowledge/interests.json';
+import personalProfile from '../knowledge/personal-profile.json';
+import skills from '../knowledge/skills.json';
+import fallbackRules from '../training/fallback-rules.json';
+import intents from '../training/intents.json';
+import languageRules from '../training/language-rules.json';
+import responsePatterns from '../training/response-patterns.json';
+import { getConversationContext } from '../engine/contextManager.js';
+import { detectLanguage } from '../engine/languageDetector.js';
+import { recognizeIntent } from '../engine/intentRecognizer.js';
+import { generateResponse } from '../engine/responseEngine.js';
+import {
+  clearConversation,
+  loadConversation,
+  saveConversation,
+} from '../storage/conversationStorage.js';
+import ChatInput from './ChatInput.jsx';
+import MessageBubble from './MessageBubble.jsx';
+
+function isStorageException(error) {
+  return error instanceof DOMException
+    && ['QuotaExceededError', 'SecurityError'].includes(error.name);
+}
+
+function ChatbotFullView({ onClose }) {
+  const [message, setMessage] = useState('');
+  const [messages, setMessages] = useState([]);
+  const [historyReady, setHistoryReady] = useState(false);
+  const [storageIssue, setStorageIssue] = useState('');
+  const conversationRef = useRef(null);
+
+  useEffect(() => {
+    try {
+      const result = loadConversation(storageConfig);
+      setMessages(result.messages);
+      if (result.issue) {
+        console.warn(result.issue);
+        setStorageIssue(result.issue);
+      }
+    } catch (error) {
+      if (!isStorageException(error)) throw error;
+      console.error('Could not read the saved chat history.', error);
+      setStorageIssue('Browser storage is unavailable. This conversation will not be saved.');
+    } finally {
+      setHistoryReady(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!historyReady || storageIssue || messages.length === 0) return;
+
+    try {
+      saveConversation(messages, storageConfig);
+    } catch (error) {
+      if (!isStorageException(error)) throw error;
+      console.error('Could not save the chat history.', error);
+      setStorageIssue('Browser storage is unavailable. This conversation will not be saved.');
+    }
+  }, [historyReady, messages, storageIssue]);
+
+  useEffect(() => {
+    if (conversationRef.current) {
+      conversationRef.current.scrollTop = conversationRef.current.scrollHeight;
+    }
+  }, [messages]);
+
+  function sendMessage(event) {
+    event.preventDefault();
+    const content = message.trim();
+    if (!content) return;
+
+    const context = getConversationContext(messages, assistantConfig.maxContextMessages);
+    const detectedLanguage = detectLanguage(
+      content,
+      languageRules,
+      context.language ?? assistantConfig.defaultLanguage,
+    );
+    const recognition = recognizeIntent(content, intents, context, fallbackRules);
+    const response = generateResponse({
+      recognition,
+      language: detectedLanguage.language,
+      context,
+      identity,
+      patterns: responsePatterns,
+      profile: personalProfile,
+      skills,
+      interests,
+      conversationCount: messages.filter((item) => item.role === 'assistant').length,
+    });
+    const timestamp = new Date().toISOString();
+    const common = {
+      language: detectedLanguage.language,
+      intent: recognition.intent,
+      confidenceLevel: recognition.confidenceLevel,
+    };
+    const nextMessages = [
+      ...messages,
+      { ...common, id: crypto.randomUUID(), role: 'user', content, timestamp },
+      { ...common, id: crypto.randomUUID(), role: 'assistant', content: response, timestamp },
+    ].slice(-storageConfig.maxMessages);
+
+    setMessages(nextMessages);
+    setMessage('');
+  }
+
+  function clearHistory() {
+    try {
+      clearConversation(storageConfig);
+      setMessages([]);
+      setStorageIssue('');
+    } catch (error) {
+      if (!isStorageException(error)) throw error;
+      console.error('Could not clear the saved chat history.', error);
+      setStorageIssue('Could not clear chat history from this browser.');
+    }
+  }
+
+  return (
+    <section className="chat-fullview" role="dialog" aria-modal="true" aria-label="AI chat">
+      <header className="chat-header">
+        <button type="button" onClick={onClose} aria-label="Back to portfolio">
+          <FontAwesomeIcon icon={faArrowLeft} />
+        </button>
+        <div className="chat-assistant">
+          <span><FontAwesomeIcon icon={faRobot} /></span>
+          <div>
+            <strong>{identity.assistant.name}</strong>
+            <small>Portfolio assistant</small>
+          </div>
+        </div>
+        <button
+          className="chat-clear"
+          type="button"
+          onClick={clearHistory}
+          aria-label="Clear conversation history"
+          title="Clear conversation history"
+        >
+          <FontAwesomeIcon icon={faTrashCan} />
+        </button>
+      </header>
+      <div className="chat-conversation" aria-live="polite" ref={conversationRef}>
+        {storageIssue && <p className="chat-storage-notice" role="status">{storageIssue}</p>}
+        {!historyReady ? (
+          <p className="chat-loading">Loading saved conversation...</p>
+        ) : messages.length === 0 ? (
+          <div className="chat-empty">
+            <span><FontAwesomeIcon icon={faRobot} /></span>
+            <h2>Hello, I'm {identity.assistant.name}</h2>
+            <p>
+              {identity.assistant.transparency}
+              {' '}
+              I answer using verified information included with this portfolio.
+            </p>
+          </div>
+        ) : (
+          messages.map((item) => <MessageBubble key={item.id} message={item} />)
+        )}
+      </div>
+      <ChatInput
+        value={message}
+        onChange={setMessage}
+        onSubmit={sendMessage}
+        maxLength={assistantConfig.maxMessageLength}
+        disabled={!historyReady}
+      />
+    </section>
+  );
+}
+
+export default ChatbotFullView;

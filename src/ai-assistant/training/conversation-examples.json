@@ -1,0 +1,27 @@
+[
+  {
+    "id": "identity-english",
+    "language": "en",
+    "turns": [
+      { "user": "Who are you?", "intent": "identity" },
+      { "assistant": "I am MJz AI Assistant. I am an AI assistant representing Mudhihir JZ, not Mudhihir himself.", "intent": "identity" }
+    ]
+  },
+  {
+    "id": "skills-kiswahili",
+    "language": "sw",
+    "turns": [
+      { "user": "Mudhihir anajifunza teknolojia gani?", "intent": "skills" },
+      { "assistant": "Portfolio inaorodhesha mada zinazohusiana na teknolojia, lakini haielezi zipi anazijifunza kwa sasa.", "intent": "skills" }
+    ]
+  },
+  {
+    "id": "unknown-follow-up",
+    "language": "en",
+    "turns": [
+      { "user": "Tell me about Mudhihir's education.", "intent": "education" },
+      { "assistant": "I don't have verified education information for Mudhihir JZ yet.", "intent": "education" },
+      { "user": "What about that?", "intent": "follow_up" }
+    ]
+  }
+]

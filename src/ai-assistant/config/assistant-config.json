@@ -1,0 +1,7 @@
+{
+  "name": "MJz AI Assistant",
+  "defaultLanguage": "en",
+  "supportedLanguages": ["en", "sw"],
+  "maxContextMessages": 12,
+  "maxMessageLength": 2000
+}

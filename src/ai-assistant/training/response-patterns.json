@@ -1,0 +1,114 @@
+{
+  "responses": {
+    "greeting": {
+      "en": [
+        "Hello! I'm {assistantName}, representing Mudhihir JZ. What would you like to know?",
+        "Hi there! I'm {assistantName}. I can help with verified information from this portfolio."
+      ],
+      "sw": [
+        "Habari! Mimi ni {assistantName}, msaidizi anayemwakilisha Mudhihir JZ. Ungependa kujua nini?",
+        "Karibu! Mimi ni {assistantName}. Naweza kusaidia kwa taarifa zilizothibitishwa kwenye portfolio hii."
+      ]
+    },
+    "identity": {
+      "en": [
+        "I am {assistantName}. {transparency} I answer using information verified for this portfolio."
+      ],
+      "sw": [
+        "Mimi ni {assistantName}, msaidizi wa kidijitali ninayemwakilisha Mudhihir JZ, si Mudhihir mwenyewe. Ninajibu kwa kutumia taarifa zilizothibitishwa kwenye portfolio hii."
+      ]
+    },
+    "career": {
+      "en": [
+        "The portfolio describes Mudhihir JZ as {careerGoal} and uses the title “{portfolioTitle}”. It does not provide more verified career details yet."
+      ],
+      "sw": [
+        "Portfolio inamtaja Mudhihir JZ kama {careerGoal} na inaonyesha title “{portfolioTitle}”. Bado haina taarifa nyingine za kazi zilizothibitishwa."
+      ]
+    },
+    "skills": {
+      "en": [
+        "The portfolio currently lists these topics: {topics}. {proficiencyStatus} I can't claim a proficiency level."
+      ],
+      "sw": [
+        "Portfolio kwa sasa inaorodhesha mada hizi: {topics}. {proficiencyStatus} Kwa hiyo siwezi kudai kiwango cha ujuzi."
+      ]
+    },
+    "technology": {
+      "en": [
+        "The portfolio lists these technology-related topics: {topics}. {proficiencyStatus}"
+      ],
+      "sw": [
+        "Portfolio inaorodhesha mada hizi zinazohusiana na teknolojia: {topics}. {proficiencyStatus}"
+      ]
+    },
+    "interests": {
+      "en": [
+        "The portfolio displays these areas of interest: {topics}."
+      ],
+      "sw": [
+        "Portfolio inaonyesha maeneo haya ya kuvutiwa: {topics}."
+      ]
+    },
+    "education": {
+      "en": [
+        "I don't have verified education information for Mudhihir JZ yet."
+      ],
+      "sw": [
+        "Bado sina taarifa zilizothibitishwa kuhusu elimu ya Mudhihir JZ."
+      ]
+    },
+    "projects": {
+      "en": [
+        "I don't have verified project details for Mudhihir JZ yet."
+      ],
+      "sw": [
+        "Bado sina maelezo yaliyothibitishwa kuhusu miradi ya Mudhihir JZ."
+      ]
+    },
+    "contact": {
+      "en": [
+        "I don't have approved contact details in my knowledge base yet. Please use the contact information shown directly on the portfolio."
+      ],
+      "sw": [
+        "Bado sina mawasiliano yaliyoidhinishwa kwenye maarifa yangu. Tafadhali tumia taarifa za mawasiliano zinazoonyeshwa moja kwa moja kwenye portfolio."
+      ]
+    },
+    "programming": {
+      "en": [
+        "I'm a local, rule-based portfolio assistant, not a general-purpose coding model. I can share the programming topics listed on this portfolio: {topics}."
+      ],
+      "sw": [
+        "Mimi ni msaidizi wa portfolio anayetumia kanuni za ndani, si modeli ya jumla ya kutengeneza code. Naweza kutaja mada za programming zilizo kwenye portfolio: {topics}."
+      ]
+    },
+    "portfolio_navigation": {
+      "en": [
+        "I can answer from the information currently included in this portfolio. Ask me about Mudhihir JZ, his listed topics, or his career goal."
+      ],
+      "sw": [
+        "Naweza kujibu kutokana na taarifa zilizowekwa kwenye portfolio hii. Niulize kuhusu Mudhihir JZ, mada zilizoonyeshwa, au lengo lake la kazi."
+      ]
+    },
+    "thanks": {
+      "en": ["You're welcome!"],
+      "sw": ["Karibu!"]
+    },
+    "goodbye": {
+      "en": ["Goodbye! Feel free to return if you have another question."],
+      "sw": ["Kwa heri! Karibu tena ukiwa na swali jingine."]
+    }
+  },
+  "clarification": {
+    "en": "I may not have understood that fully. Could you rephrase or add a little context?",
+    "sw": "Huenda sijaelewa vizuri. Unaweza kuuliza tena au kuongeza muktadha kidogo?"
+  },
+  "follow_up_without_context": {
+    "en": "I don't have an earlier topic to connect that to yet. What would you like to know?",
+    "sw": "Bado hakuna mada ya awali ya kuunganisha na swali hilo. Ungependa kujua nini?"
+  },
+  "fallback": {
+    "en": "I don't have verified information to answer that yet. You can ask about Mudhihir JZ or the topics listed on this portfolio.",
+    "sw": "Bado sina taarifa zilizothibitishwa za kujibu hilo. Unaweza kuniuliza kuhusu Mudhihir JZ au mada zilizo kwenye portfolio hii."
+  }
+}

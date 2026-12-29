@@ -1,0 +1,138 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import { getConversationContext } from '../src/ai-assistant/engine/contextManager.js';
+import { detectLanguage } from '../src/ai-assistant/engine/languageDetector.js';
+import { recognizeIntent } from '../src/ai-assistant/engine/intentRecognizer.js';
+import { normalizeMessage } from '../src/ai-assistant/engine/messageNormalizer.js';
+import { generateResponse } from '../src/ai-assistant/engine/responseEngine.js';
+import {
+  clearConversation,
+  loadConversation,
+  saveConversation,
+} from '../src/ai-assistant/storage/conversationStorage.js';
+
+function readJson(path) {
+  return JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
+}
+
+const intents = readJson('../src/ai-assistant/training/intents.json');
+const languageRules = readJson('../src/ai-assistant/training/language-rules.json');
+const fallbackRules = readJson('../src/ai-assistant/training/fallback-rules.json');
+const identity = readJson('../src/ai-assistant/knowledge/identity.json');
+const profile = readJson('../src/ai-assistant/knowledge/personal-profile.json');
+const skills = readJson('../src/ai-assistant/knowledge/skills.json');
+const interests = readJson('../src/ai-assistant/knowledge/interests.json');
+const patterns = readJson('../src/ai-assistant/training/response-patterns.json');
+
+class MemoryStorage {
+  values = new Map();
+
+  getItem(key) {
+    return this.values.get(key) ?? null;
+  }
+
+  setItem(key, value) {
+    this.values.set(key, value);
+  }
+
+  removeItem(key) {
+    this.values.delete(key);
+  }
+}
+
+const storageConfig = { key: 'test-conversation', version: 1, maxMessages: 2 };
+
+test('normalizes punctuation and accented characters', () => {
+  assert.equal(normalizeMessage('  HABARI, Élodie!  '), 'habari elodie');
+});
+
+test('detects English, Kiswahili, mixed language, and language changes', () => {
+  assert.equal(detectLanguage('Who is Mudhihir?', languageRules).language, 'en');
+  assert.equal(detectLanguage('Mudhihir alisoma wapi?', languageRules).language, 'sw');
+
+  const mixed = detectLanguage('Tell me kuhusu Mudhihir', languageRules);
+  assert.equal(mixed.isMixed, true);
+  assert.equal(mixed.language, 'en');
+  assert.equal(detectLanguage('asante sana', languageRules, 'en').language, 'sw');
+});
+
+test('recognizes identity and education questions without guessing vague single words', () => {
+  const context = getConversationContext([], 12);
+  assert.equal(recognizeIntent('Who are you?', intents, context, fallbackRules).intent, 'identity');
+  assert.equal(
+    recognizeIntent("Tell me about his education", intents, context, fallbackRules).intent,
+    'education',
+  );
+  assert.equal(recognizeIntent('Mudhihir', intents, context, fallbackRules).intent, 'unknown');
+});
+
+test('uses prior intent for follow-ups and requests clarification when ambiguous', () => {
+  const context = getConversationContext([
+    { role: 'assistant', intent: 'identity', language: 'en', content: 'I represent Mudhihir.' },
+  ], 12);
+
+  const followUp = recognizeIntent('What about that?', intents, context, fallbackRules);
+  assert.equal(followUp.intent, 'identity');
+  assert.equal(followUp.isFollowUp, true);
+
+  const ambiguous = recognizeIntent('educational background', intents, {}, fallbackRules);
+  assert.equal(ambiguous.needsClarification, true);
+});
+
+test('identity responses preserve assistant transparency in both languages', () => {
+  for (const language of ['en', 'sw']) {
+    const response = generateResponse({
+      recognition: { intent: 'identity', confidenceLevel: 'high', needsClarification: false },
+      language,
+      context: {},
+      identity,
+      patterns,
+      profile,
+      skills,
+      interests,
+    });
+    assert.match(response, /MJz AI Assistant/);
+    assert.match(response.toLowerCase(), /not mudhihir|si mudhihir/);
+  }
+});
+
+test('career responses interpolate the localized goal instead of the profile object', () => {
+  for (const language of ['en', 'sw']) {
+    const response = generateResponse({
+      recognition: { intent: 'career', needsClarification: false },
+      language,
+      context: {},
+      identity,
+      patterns,
+      profile,
+      skills,
+      interests,
+    });
+    assert.ok(response.includes(profile.career_goal[language]));
+    assert.doesNotMatch(response, /\[object Object\]/);
+  }
+});
+
+test('conversation storage limits history and surfaces corrupted records', () => {
+  const storage = new MemoryStorage();
+  const messages = ['one', 'two', 'three'].map((content, index) => ({
+    id: `message-${index}`,
+    role: 'user',
+    content,
+    timestamp: new Date(index).toISOString(),
+    language: 'en',
+    intent: 'unknown',
+  }));
+
+  saveConversation(messages, storageConfig, storage);
+  assert.deepEqual(
+    loadConversation(storageConfig, storage).messages.map((item) => item.content),
+    ['two', 'three'],
+  );
+
+  storage.setItem(storageConfig.key, '{invalid');
+  assert.match(loadConversation(storageConfig, storage).issue, /unreadable/);
+  clearConversation(storageConfig, storage);
+  assert.equal(loadConversation(storageConfig, storage).messages.length, 0);
+});

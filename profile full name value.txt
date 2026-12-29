@@ -1,0 +1,52 @@
+{
+  "profile": {
+    "full_name": {
+      "value": "Mudhihir JZ",
+      "status": "previously_provided"
+    },
+    "display_name": {
+      "value": "Mudhihir JZ",
+      "status": "previously_provided"
+    },
+    "professional_title": {
+      "value": "Backend Developer to Come",
+      "status": "previously_provided"
+    },
+    "professional_focus": {
+      "value": "Backend Development",
+      "status": "previously_provided"
+    },
+    "location": {
+      "city": "Zanzibar",
+      "country": "Tanzania",
+      "status": "needs_confirmation"
+    },
+    "career_status": {
+      "availability": "Open to internships",
+      "status": "needs_confirmation"
+    }
+  },
+  "personal_summary": {
+    "short": "Mudhihir JZ is an aspiring backend developer currently focused on learning and developing his skills in backend technologies.",
+    "status": "draft"
+  },
+  "current_learning": [
+    "Backend Development",
+    "Java",
+    "Spring Boot",
+    "PostgreSQL",
+    "REST APIs"
+  ],
+  "professional_interests": [
+    "Backend Development",
+    "Software Development",
+    "Building practical software systems",
+    "Learning new technologies"
+  ],
+  "response_guidelines": {
+    "do_not_invent_experience": true,
+    "do_not_claim_unverified_qualifications": true,
+    "do_not_present_learning_skills_as_professional_experience": true,
+    "use_first_name_or_display_name_when_appropriate": true
+  }
+}

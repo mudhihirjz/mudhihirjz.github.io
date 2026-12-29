@@ -1,8 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import robotMascot from './assets/chatbot-mascot.png';
 import {
-  faArrowLeft,
   faChartColumn,
   faCloud,
   faCode,
@@ -14,12 +12,11 @@ import {
   faLaptopCode,
   faLightbulb,
   faLeaf,
-  faComments,
   faPeopleGroup,
-  faPaperPlane,
-  faRobot,
-  faXmark,
 } from '@fortawesome/free-solid-svg-icons';
+import ChatbotFullView from './ai-assistant/components/ChatbotFullView.jsx';
+import GreetingPopup from './ai-assistant/components/GreetingPopup.jsx';
+import ChatbotLauncher from './ai-assistant/components/ChatbotLauncher.jsx';
 
 const statements = [
   "Hello, I'm Mudhihir JZ.",
@@ -136,98 +133,6 @@ function IdentityContent() {
   );
 }
 
-function ChatbotLauncher({ onOpen }) {
-  return (
-    <button className="chatbot-mascot-button" type="button" onClick={onOpen} aria-label="Open AI chat">
-      <img src={robotMascot} alt="" />
-    </button>
-  );
-}
-
-function ChatbotGreeting({ onClose, onOpen }) {
-  return (
-    <aside className="chat-greeting" role="dialog" aria-label="AI assistant greeting">
-      <div className="greeting-card">
-        <button className="greeting-close" type="button" onClick={onClose} aria-label="Close greeting">
-          <FontAwesomeIcon icon={faXmark} />
-        </button>
-        <h2>Hello! <span aria-hidden="true">👋</span></h2>
-        <p>
-          I'm your AI Assistant.
-          <br />
-          How can I help you today?
-        </p>
-        <button className="greeting-action" type="button" onClick={onOpen}>
-          <FontAwesomeIcon icon={faComments} />
-          Chat with me
-        </button>
-      </div>
-    </aside>
-  );
-}
-
-function ChatbotFullView({ onClose }) {
-  const [message, setMessage] = useState('');
-  const [messages, setMessages] = useState([]);
-  const inputRef = useRef(null);
-
-  useEffect(() => {
-    inputRef.current?.focus();
-  }, []);
-
-  function sendMessage(event) {
-    event.preventDefault();
-    const cleanMessage = message.trim();
-    if (!cleanMessage) return;
-    setMessages((current) => [...current, cleanMessage]);
-    setMessage('');
-  }
-
-  return (
-    <section className="chat-fullview" role="dialog" aria-modal="true" aria-label="AI chat">
-      <header className="chat-header">
-        <button type="button" onClick={onClose} aria-label="Back to portfolio">
-          <FontAwesomeIcon icon={faArrowLeft} />
-        </button>
-        <div className="chat-assistant">
-          <span><FontAwesomeIcon icon={faRobot} /></span>
-          <div>
-            <strong>Mudhihir AI</strong>
-            <small>Assistant</small>
-          </div>
-        </div>
-      </header>
-      <div className="chat-conversation" aria-live="polite">
-        {messages.length === 0 ? (
-          <div className="chat-empty">
-            <span><FontAwesomeIcon icon={faRobot} /></span>
-            <h2>Hello, I'm Mudhihir's AI Assistant</h2>
-            <p>Ask about my experience, skills or current projects.</p>
-          </div>
-        ) : (
-          messages.map((item, index) => (
-            <div className="chat-message chat-message--user" key={`${item}-${index}`}>
-              {item}
-            </div>
-          ))
-        )}
-      </div>
-      <form className="chat-compose" onSubmit={sendMessage}>
-        <input
-          ref={inputRef}
-          value={message}
-          onChange={(event) => setMessage(event.target.value)}
-          placeholder="Type a message..."
-          aria-label="Chat message"
-        />
-        <button type="submit" aria-label="Send message">
-          <FontAwesomeIcon icon={faPaperPlane} />
-        </button>
-      </form>
-    </section>
-  );
-}
-
 function App() {
   const [greetingVisible, setGreetingVisible] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
@@ -270,7 +175,7 @@ function App() {
         </section>
 
         <div className="chat-dock">
-          {greetingVisible && <ChatbotGreeting onClose={closeGreeting} onOpen={openChat} />}
+          {greetingVisible && <GreetingPopup onClose={closeGreeting} onOpen={openChat} />}
           <ChatbotLauncher onOpen={openChat} />
         </div>
       </div>
