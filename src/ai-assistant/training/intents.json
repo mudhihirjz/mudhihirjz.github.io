@@ -28,9 +28,9 @@
   },
   {
     "id": "education",
-    "phrases": ["educational background", "where did he study", "what did he study", "his education", "about his education", "elimu yake", "kuhusu elimu", "alisoma wapi"],
-    "keywords": ["education", "school", "study", "studied", "college", "university", "elimu", "shule", "alisoma"],
-    "examples": ["What is Mudhihir's educational background?", "Mudhihir alisoma wapi?"]
+    "phrases": ["educational background", "where did he study", "what did he study", "his education", "about his education", "what are his form six results", "what were his advanced level results", "did he join university", "what universities did he select", "elimu yake", "kuhusu elimu", "alisoma wapi", "matokeo yake ya form six", "alipata division gani", "alipata pointi ngapi", "alichagua vyuo gani", "amejiunga na chuo kikuu"],
+    "keywords": ["education", "school", "study", "studied", "college", "university", "elimu", "shule", "alisoma", "matokeo", "division", "pointi", "vyuo"],
+    "examples": ["What is Mudhihir's educational background?", "Mudhihir alisoma wapi?", "Alipata division gani Form Six?", "Which universities did he select?"]
   },
   {
     "id": "skills",

@@ -3,6 +3,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowLeft, faRobot, faTrashCan } from '@fortawesome/free-solid-svg-icons';
 import assistantConfig from '../config/assistant-config.json';
 import storageConfig from '../config/storage-config.json';
+import education from '../knowledge/education.json';
 import identity from '../knowledge/identity.json';
 import interests from '../knowledge/interests.json';
 import personalProfile from '../knowledge/personal-profile.json';
@@ -120,6 +121,7 @@ function ChatbotFullView({ onClose }) {
       language: detectedLanguage.language,
       context,
       identity,
+      education,
       patterns: responsePatterns,
       profile: personalProfile,
       skills,

@@ -19,6 +19,7 @@ function readJson(path) {
 const intents = readJson('../src/ai-assistant/training/intents.json');
 const languageRules = readJson('../src/ai-assistant/training/language-rules.json');
 const fallbackRules = readJson('../src/ai-assistant/training/fallback-rules.json');
+const education = readJson('../src/ai-assistant/knowledge/education.json');
 const identity = readJson('../src/ai-assistant/knowledge/identity.json');
 const profile = readJson('../src/ai-assistant/knowledge/personal-profile.json');
 const skills = readJson('../src/ai-assistant/knowledge/skills.json');
@@ -117,7 +118,42 @@ test('career responses interpolate the localized goal instead of the profile obj
       interests,
     });
     assert.ok(response.includes(profile.career_goal[language]));
+    assert.ok(response.includes(profile.portfolio_title));
     assert.doesNotMatch(response, /\[object Object\]/);
+  }
+});
+
+test('answers education questions without implying university admission', () => {
+  const context = getConversationContext([], 12);
+  const questions = [
+    ['en', 'What are his Form Six results?'],
+    ['sw', 'Alipata division gani Form Six?'],
+  ];
+
+  for (const [language, question] of questions) {
+    const recognition = recognizeIntent(question, intents, context, fallbackRules);
+    assert.equal(recognition.intent, 'education');
+    const response = generateResponse({
+      recognition,
+      language,
+      context,
+      identity,
+      education,
+      patterns,
+      profile,
+      skills,
+      interests,
+    });
+
+    assert.match(response, /Form Six/);
+    assert.match(response, /EGM/);
+    assert.match(response, /Division I/);
+    assert.match(response, /SUZA/);
+    assert.match(response, /IAA/);
+    assert.match(response, /RUCU/);
+    assert.match(response, /BSc Computer Science/);
+    assert.match(response, /8 points|pointi 8/);
+    assert.match(response, /do not confirm admission or enrollment|hauthibitishi kupokelewa au kujiunga/);
   }
 });
 

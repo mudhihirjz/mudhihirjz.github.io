@@ -68,10 +68,10 @@
     },
     "education": {
       "en": [
-        "I don't have verified education information for Mudhihir JZ yet."
+        "His previously shared Advanced Level record is {academicHistory}. His A-Level school is not specified. He previously selected {universityInterests} for BSc Computer Science. These selections do not confirm admission or enrollment; his higher-education status is pending confirmation."
       ],
       "sw": [
-        "Bado sina taarifa zilizothibitishwa kuhusu elimu ya Mudhihir JZ."
+        "Taarifa ya Advanced Level aliyowahi kutoa ni {academicHistory}. Jina la shule ya A-Level halikutolewa. Hapo awali alichagua {universityInterests} kwa programu ya BSc Computer Science. Uchaguzi huu hauthibitishi kupokelewa au kujiunga; hali ya elimu yake ya juu bado inasubiri uthibitisho."
       ]
     },
     "projects": {

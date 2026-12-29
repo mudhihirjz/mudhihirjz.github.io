@@ -1,0 +1,29 @@
+{
+  "education": {
+    "academic_history": [
+      {
+        "level": "Advanced Level",
+        "qualification": "Form Six",
+        "institution": "Sokoine Memorial Secondary School",
+        "year_completed": 2025,
+        "combination": "EGM",
+        "division": "Division I",
+        "points": 8,
+        "grades": ["B", "C", "C"],
+        "status": "previously_provided"
+      }
+    ],
+    "higher_education": {
+      "institution": "State University of Zanzibar (SUZA)",
+      "programme": "BSc Computer Science",
+      "enrollment_status": "currently_studying",
+      "start_year": 2025
+    }
+    
+  },
+  "response_guidelines": {
+    "never_assume_university_admission": true,
+    "never_invent_qualifications": true,
+    "distinguish_completed_education_from_current_studies": true
+  }
+}

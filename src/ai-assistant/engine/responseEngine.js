@@ -10,6 +10,35 @@ function selectResponse(pattern, language, variationIndex) {
   return localized;
 }
 
+function formatAcademicHistory(history, language) {
+  return history
+    .filter((record) => record.status === 'previously_provided')
+    .map((record) => {
+      const details = [
+        `${record.qualification} (${record.level})`,
+        record.combination && (language === 'sw'
+          ? `combination ya ${record.combination}`
+          : `${record.combination} combination`),
+        record.division,
+        Number.isFinite(record.points) && (language === 'sw'
+          ? `pointi ${record.points}`
+          : `${record.points} points`),
+        Array.isArray(record.grades) && (language === 'sw'
+          ? `alama ${record.grades.join(', ')}`
+          : `grades ${record.grades.join(', ')}`),
+      ];
+      return details.filter(Boolean).join(', ');
+    })
+    .join('; ');
+}
+
+function formatUniversityInterests(universities) {
+  return universities
+    .filter((university) => university.status === 'previously_selected')
+    .map((university) => `${university.institution} (${university.programme})`)
+    .join('; ');
+}
+
 export function generateResponse({
   recognition,
   language,
@@ -17,6 +46,7 @@ export function generateResponse({
   identity,
   patterns,
   profile,
+  education,
   skills,
   interests,
   conversationCount = 0,
@@ -38,7 +68,11 @@ export function generateResponse({
     assistantName: identity.assistant.name,
     careerGoal: profile.career_goal[language],
     portfolioTitle: profile.portfolio_title,
-    professionalTitle: profile.professional_title,
+    professionalTitle: typeof profile.professional_title === 'string'
+      ? profile.professional_title
+      : profile.professional_title?.status === 'confirmed'
+        ? profile.professional_title.value
+        : profile.portfolio_title,
     professionalFocus: profile.professional_focus[language],
     learningTopics: profile.current_learning.join(', '),
     professionalInterests: profile.professional_interests.join(', '),
@@ -53,6 +87,14 @@ export function generateResponse({
     values.topics = interests.topics_displayed.join(', ');
   } else if (recognition.intent === 'programming') {
     values.topics = skills.topics_displayed.join(', ');
+  } else if (recognition.intent === 'education') {
+    values.academicHistory = formatAcademicHistory(
+      education.education.academic_history,
+      language,
+    ) || (language === 'sw' ? 'hakuna rekodi zilizowahi kutolewa' : 'no previously shared record');
+    values.universityInterests = formatUniversityInterests(
+      education.education.university_interests,
+    ) || (language === 'sw' ? 'hakuna chuo kilichochaguliwa kilichorekodiwa' : 'no selected institutions on record');
   }
 
   const pattern = patterns.responses[recognition.intent];

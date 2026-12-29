@@ -1,7 +1,10 @@
 {
   "full_name": "Mudhihir JZ",
   "display_name": "Mudhihir JZ",
-  "professional_title": "Backend Developer to Come",
+  "professional_title": {
+    "value": "Backend Developer to Come",
+    "status": "confirmedd"  
+  },
   "professional_focus": {
     "en": "backend development",
     "sw": "maendeleo ya backend"
