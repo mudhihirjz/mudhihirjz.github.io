@@ -148,7 +148,7 @@
   },
   {
     "id": "contact",
-    "phrases": ["how can i contact", "how can i contact him", "contact information", "get in touch", "what is his github username", "where is his portfolio", "his website", "mawasiliano yake", "nawezaje kuwasiliana", "nawezaje kuwasiliana naye", "tovuti yake ni ipi", "jina lake la github", "barua pepe yake", "linkedin yake", "whatsapp yake","nawasiliana nae vipi sasa", "nampataje", "nampata vipi", "nampata wapi", "nampataje sasa", "nampataje haraka", "nampataje kwa urahisi"],
+    "phrases": ["how can i contact", "how can i contact him", "contact information", "get in touch", "what is his github username", "where is his portfolio", "his website", "mawasiliano yake", "nawezaje kuwasiliana", "nawezaje kuwasiliana naye", "tovuti yake ni ipi", "jina lake la github", "barua pepe yake", "linkedin yake", "whatsapp yake","nawasiliana nae vipi sasa", "nawasiliana nae vipi","nampataje", "nampata vipi", "nampata wapi", "nampataje sasa", "nampataje haraka", "nampataje kwa urahisi"],
     "keywords": ["contact", "email", "phone", "reach", "touch", "website", "github", "linkedin", "whatsapp", "mawasiliano", "kuwasiliana", "barua", "tovuti", "nawasiliana", "nampataje", "nampata"],
     "examples": ["How can I contact Mudhihir?", "What is his GitHub username?", "Ninawezaje kuwasiliana naye?"]
   },
