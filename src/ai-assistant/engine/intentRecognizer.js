@@ -1,5 +1,6 @@
 import { evaluateConfidence } from './confidenceEvaluator.js';
 import { normalizeMessage, tokenizeMessage } from './messageNormalizer.js';
+import { recognizeEntities } from './entityRecognizer.js';
 
 const stopWords = new Set([
   'a', 'about', 'are', 'can', 'did', 'do', 'does', 'for', 'he', 'his', 'i', 'is', 'it',
@@ -24,8 +25,13 @@ function scoreIntent(message, intent) {
     const phraseLength = phrase.split(' ').length;
     if (phraseLength === 1 && !singleWordIntents.has(intent.id)) continue;
     if (!normalized.includes(` ${phrase} `)) continue;
+    if (phraseLength === 1 && singleWordIntents.has(intent.id)
+      && normalizeMessage(message) !== phrase) continue;
 
-    const score = phraseLength === 1 ? 0.76 : 0.58 + Math.min(phraseLength, 4) * 0.05;
+    const exactPhraseMatch = normalizeMessage(message) === phrase;
+    const score = exactPhraseMatch
+      ? 0.76
+      : phraseLength === 1 ? 0.76 : 0.58 + Math.min(phraseLength, 4) * 0.05;
     phraseScore = Math.max(phraseScore, score);
   }
 
@@ -61,7 +67,72 @@ export function recognizeIntent(message, intents, context, confidenceRules) {
       confidenceLevel: 'low',
       needsClarification: false,
       isFollowUp: false,
+      entities: [],
+      matchingMethod: 'none',
     };
+  }
+
+  const entities = recognizeEntities(normalized);
+  const explicitAmbiguities = [
+    'that one', 'tell me about that', 'tell me about that one',
+    'which one', 'the previous one', 'choose for me',
+  ];
+  if (explicitAmbiguities.includes(normalized)) {
+    return {
+      intent: 'ambiguous',
+      confidence: 0.5,
+      confidenceLevel: 'medium',
+      needsClarification: true,
+      isFollowUp: false,
+      entities,
+      matchedPatterns: ['explicit-ambiguity'],
+      matchingMethod: 'clarification-rule',
+    };
+  }
+  const gratitudeExpressions = [
+    'thank you', 'thank you very much', 'thanks', 'thanks a lot',
+    'asante', 'asante sana', 'ahsante', 'shukran',
+  ];
+  if (gratitudeExpressions.includes(normalized)) {
+    return {
+      intent: 'gratitude',
+      confidence: 0.95,
+      confidenceLevel: 'high',
+      needsClarification: false,
+      isFollowUp: false,
+      entities,
+      matchedPatterns: ['gratitude-expression'],
+      matchingMethod: 'exact-expression',
+    };
+  }
+  const apologyExpressions = ['sorry', 'i am sorry', 'apologies', 'samahani', 'pole', 'sori', 'excuse me'];
+  if (apologyExpressions.includes(normalized)) {
+    return {
+      intent: 'apology',
+      confidence: 0.95,
+      confidenceLevel: 'high',
+      needsClarification: false,
+      isFollowUp: false,
+      entities,
+      matchedPatterns: ['apology-expression'],
+      matchingMethod: 'exact-expression',
+    };
+  }
+  if (
+    /^(who is he|who is him|who is this person|yeye ni nani|huyu ni nani)\s*$/.test(normalized)
+  ) {
+    if (context.entities?.includes('mudhihir') || context.previousIntent) {
+      return {
+        intent: 'person_identity',
+        confidence: 0.92,
+        confidenceLevel: 'high',
+        needsClarification: false,
+        isFollowUp: true,
+        entities: ['mudhihir'],
+        matchedPatterns: ['person-pronoun'],
+        matchingMethod: 'context-pronoun',
+      };
+    }
   }
 
   const ranked = intents
@@ -81,6 +152,9 @@ export function recognizeIntent(message, intents, context, confidenceRules) {
         confidenceLevel: 'high',
         needsClarification: false,
         isFollowUp: true,
+        entities,
+        matchingMethod: 'context-follow-up',
+        matchedPatterns: ['follow_up'],
       };
     }
 
@@ -90,6 +164,9 @@ export function recognizeIntent(message, intents, context, confidenceRules) {
       confidenceLevel: 'high',
       needsClarification: false,
       isFollowUp: true,
+      entities,
+      matchingMethod: 'context-follow-up',
+      matchedPatterns: ['follow_up'],
     };
   }
 
@@ -101,6 +178,8 @@ export function recognizeIntent(message, intents, context, confidenceRules) {
       confidenceLevel: 'low',
       needsClarification: false,
       isFollowUp: false,
+      entities,
+      matchingMethod: 'none',
     };
   }
 
@@ -112,6 +191,34 @@ export function recognizeIntent(message, intents, context, confidenceRules) {
       confidenceLevel,
       needsClarification: false,
       isFollowUp: false,
+      entities,
+      matchingMethod: 'low-confidence',
+      matchedPatterns: [bestMatch.intent],
+    };
+  }
+
+  const ambiguous = ranked[1]
+    && ranked[1].intent !== 'follow_up'
+    && ranked[1].confidence >= confidenceRules.confidence.medium
+    && bestMatch.confidence - ranked[1].confidence < 0.12;
+
+  const bestIntent = intents.find((intent) => intent.id === bestMatch.intent);
+  const normalizedMessage = ` ${normalized} `;
+  const exactBestPhrase = bestIntent?.phrases?.some((phrase) => {
+    const normalizedPhrase = normalizeMessage(phrase);
+    return normalizedMessage.includes(` ${normalizedPhrase} `);
+  }) ?? false;
+
+  if (ambiguous && !exactBestPhrase) {
+    return {
+      intent: 'ambiguous',
+      confidence: bestMatch.confidence,
+      confidenceLevel: 'medium',
+      needsClarification: true,
+      isFollowUp: false,
+      entities,
+      matchedPatterns: [bestMatch.intent, ranked[1].intent],
+      matchingMethod: 'weighted-ambiguity',
     };
   }
 
@@ -121,5 +228,10 @@ export function recognizeIntent(message, intents, context, confidenceRules) {
     confidenceLevel,
     needsClarification: confidenceLevel === 'medium',
     isFollowUp: false,
+    entities,
+    matchedPatterns: [bestMatch.intent],
+    matchingMethod: bestMatch.confidence >= confidenceRules.confidence.high
+      ? 'weighted-phrase'
+      : 'context-or-keyword',
   };
 }

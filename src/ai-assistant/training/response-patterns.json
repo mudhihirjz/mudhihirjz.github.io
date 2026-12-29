@@ -10,6 +10,74 @@
         "Karibu! Mimi ni {assistantName}. Naweza kusaidia kwa taarifa zilizothibitishwa kwenye portfolio hii."
       ]
     },
+    "assistant_identity": {
+      "en": [
+        "I'm {assistantName}, Mudhihir JZ's portfolio assistant.",
+        "You are chatting with {assistantName}. I help visitors learn about Mudhihir and this portfolio."
+      ],
+      "sw": [
+        "Mimi ni {assistantName}, msaidizi wa portfolio ya Mudhihir JZ.",
+        "Unaongea na {assistantName}. Ninaisaidia wageni kujifunza kuhusu Mudhihir na portfolio hii."
+      ]
+    },
+    "assistant_capabilities": {
+      "en": [
+        "I can explain Mudhihir's profile, education, skills, projects, interests and public contact details using verified information.",
+        "I can help you navigate this portfolio and answer English or Kiswahili questions from my configured knowledge."
+      ],
+      "sw": [
+        "Naweza kuelezea wasifu wa Mudhihir, elimu, ujuzi, miradi, maslahi na mawasiliano ya umma kwa kutumia taarifa zilizothibitishwa.",
+        "Naweza kukusaidia kutafuta taarifa za portfolio na kujibu kwa Kiingereza au Kiswahili kutoka kwenye maarifa yangu yaliyosanidiwa."
+      ]
+    },
+    "assistant_creator": {
+      "en": [
+        "The available information identifies Mudhihir JZ as the portfolio subject, but it does not provide a verified creator name for me."
+      ],
+      "sw": [
+        "Taarifa inayopatikana inaonyesha Mudhihir JZ kama mhusika wa portfolio, lakini haijatoa jina lililothibitishwa la aliyenitengeneza."
+      ]
+    },
+    "wellbeing": {
+      "en": [
+        "I'm doing well and ready to help. How can I assist you?",
+        "I'm functioning normally and available to answer your portfolio questions."
+      ],
+      "sw": [
+        "Nipo sawa na niko tayari kukusaidia. Ninaweza kukusaidia vipi?",
+        "Ninaendelea vizuri na niko tayari kujibu maswali kuhusu portfolio."
+      ]
+    },
+    "gratitude": {
+      "en": ["You're welcome!", "Happy to help.", "Glad I could help."],
+      "sw": ["Karibu!", "Nimefurahi kusaidia.", "Karibu tena."]
+    },
+    "apology": {
+      "en": ["No problem.", "That's okay.", "No worries."],
+      "sw": ["Hakuna tatizo.", "Sawa.", "Pole sana."]
+    },
+    "small_talk": {
+      "en": [
+        "I don't experience daily activities or have a personal schedule, but I can keep chatting with you about this portfolio.",
+        "I'm available here whenever you want to ask a question."
+      ],
+      "sw": [
+        "Sina shughuli za kila siku wala ratiba ya kibinafsi, lakini tunaweza kuendelea kuzungumza kuhusu portfolio hii.",
+        "Nipo hapa unapohitaji kuniuliza swali."
+      ]
+    },
+    "person_identity": {
+      "en": [
+        "Mudhihir JZ is {careerGoal}. His verified professional focus is {professionalFocus}. {educationSummary}"
+      ],
+      "sw": [
+        "Mudhihir JZ ni {careerGoal}. Mwelekeo wake ulio na taarifa ni {professionalFocus}. {educationSummary}"
+      ]
+    },
+    "ambiguous": {
+      "en": "Could you clarify what you mean so I can answer accurately?",
+      "sw": "Unaweza kufafanua unachomaanisha ili nijibu kwa usahihi?"
+    },
     "identity": {
       "en": [
         "I am {assistantName}. {transparency} I answer using information verified for this portfolio."

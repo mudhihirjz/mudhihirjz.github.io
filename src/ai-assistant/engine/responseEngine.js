@@ -285,6 +285,11 @@ export function generateResponse({
     proficiencyStatus: skills.proficiency_status[language],
     topics: '',
     transparency: identity.assistant.transparency,
+    educationSummary: education?.education
+      ? (language === 'sw'
+        ? 'Alipata Form Six Division I, points 8; anaendelea kuthibitishwa masomo ya juu.'
+        : 'He completed Form Six with Division I and 8 points; his current higher education is SUZA BSc Computer Science.')
+      : '',
   };
 
   if (recognition.intent === 'skills' || recognition.intent === 'technology') {

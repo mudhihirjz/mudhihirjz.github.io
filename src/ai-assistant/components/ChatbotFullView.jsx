@@ -17,6 +17,7 @@ import responsePatterns from '../training/response-patterns.json';
 import { getConversationContext } from '../engine/contextManager.js';
 import { detectLanguage } from '../engine/languageDetector.js';
 import { recognizeIntent } from '../engine/intentRecognizer.js';
+import { recognizeEntities } from '../engine/entityRecognizer.js';
 import { generateResponse } from '../engine/responseEngine.js';
 import AssistantAvatar from './AssistantAvatar.jsx';
 import {
@@ -118,6 +119,7 @@ function ChatbotFullView({ onClose }) {
       context.language ?? assistantConfig.defaultLanguage,
     );
     const recognition = recognizeIntent(content, intents, context, fallbackRules);
+    const entities = recognizeEntities(content);
     const response = generateResponse({
       recognition,
       language: detectedLanguage.language,
@@ -137,6 +139,9 @@ function ChatbotFullView({ onClose }) {
       language: detectedLanguage.language,
       intent: recognition.intent,
       confidenceLevel: recognition.confidenceLevel,
+      entities,
+      matchingMethod: recognition.matchingMethod,
+      topic: recognition.intent,
     };
     const userMessage = { ...common, id: crypto.randomUUID(), role: 'user', content, timestamp };
     const assistantMessage = {

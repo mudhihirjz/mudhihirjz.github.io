@@ -1,18 +1,63 @@
 [
   {
     "id": "greeting",
-    "phrases": ["hello", "hi", "hey", "how are you", "habari", "habari yako", "hujambo", "mambo", "vipi", "uko aje"],
-    "keywords": ["hello", "hi", "hey", "habari", "hujambo", "mambo", "vipi", "salama", "aje"],
-    "examples": ["Hello, how are you?", "How are you?", "Habari yako?", "Mambo vipi?"]
+    "phrases": ["hello", "hi", "hey", "good morning", "good afternoon", "good evening", "habari", "hujambo", "mambo", "vipi", "uko aje", "jambo"],
+    "keywords": ["hello", "hi", "hey", "habari", "hujambo", "mambo", "vipi", "salama", "aje", "morning", "afternoon", "evening", "jambo"],
+    "examples": ["Hello!", "Hi there", "Good morning", "Habari!", "Mambo!", "Jambo"]
+  },
+  {
+    "id": "assistant_identity",
+    "phrases": ["who are you", "what is your name", "whats your name", "what should i call you", "can you introduce yourself", "who am i talking to", "are you an ai", "are you a chatbot", "what is your role", "wewe ni nani", "unaitwa nani", "jina lako nani", "unaitwaje", "naongea na nani", "wewe ni ai", "wewe ni robot", "kazi yako ni nini"],
+    "keywords": ["assistant", "chatbot", "bot", "ai", "name", "role", "represent", "wewe", "jina", "unaitwa", "nani"],
+    "examples": ["Who are you?", "What's your name?", "Can you introduce yourself?", "Wewe ni AI assistant?", "Jina lako nani?"]
+  },
+  {
+    "id": "assistant_capabilities",
+    "phrases": ["what can you do", "how can you help", "what are your capabilities", "how does this assistant work", "unaweza kufanya nini", "unaweza kunisaidia aje", "hii assistant hufanya nini"],
+    "keywords": ["can", "do", "help", "capabilities", "assistant", "work", "unaweza", "nisaidia", "kufanya"],
+    "examples": ["What can you do?", "How can you help me?", "Unaweza kufanya nini?", "This assistant how does it work?"]
+  },
+  {
+    "id": "assistant_creator",
+    "phrases": ["who created you", "who made you", "who built you", "who is your creator", "uliundwa na nani", "nani aliyekutengeneza", "nani amekuunda"],
+    "keywords": ["creator", "created", "made", "built", "builder", "uliundwa", "kutengeneza", "kuunda"],
+    "examples": ["Who created you?", "Who made this assistant?", "Uliundwa na nani?"]
+  },
+  {
+    "id": "wellbeing",
+    "phrases": ["how are you", "how are you doing", "are you okay", "are you good", "how is everything", "how is your day", "everything good", "habari yako", "ukoje", "uko poa", "mambo vipi", "unaendeleaje", "hali gani"],
+    "keywords": ["well", "okay", "good", "everything", "day", "doing", "habari", "poa", "ukoje", "endeleaje", "hali"],
+    "examples": ["How are you?", "Are you okay?", "Habari yako?", "Uko poa?", "Mambo vipi?"]
+  },
+  {
+    "id": "gratitude",
+    "phrases": ["thank you", "thank you very much", "thanks a lot", "thanks", "asante", "asante sana", "shukran", "karibu", "you're welcome"],
+    "keywords": ["thanks", "thank", "asante", "ahsante", "shukran", "welcome", "karibu"],
+    "examples": ["Thank you very much", "Thanks a lot", "Asante sana", "Ahsante"]
+  },
+  {
+    "id": "apology",
+    "phrases": ["sorry", "i am sorry", "apologies", "samahani", "pole", "sori", "excuse me"],
+    "keywords": ["sorry", "apology", "apologies", "samahani", "pole", "excuse"],
+    "examples": ["Sorry", "I am sorry", "Samahani", "Pole"]
+  },
+  {
+    "id": "small_talk",
+    "phrases": ["what is happening", "what are you doing", "are you busy", "how is your day", "how are things", "how are things going", "nini kinaendelea", "unafanya nini", "una shughuli", "vipi leo", "weekend"],
+    "keywords": ["happening", "doing", "busy", "things", "weekend", "kinaendelea", "shughuli", "leo"],
+    "examples": ["What are you doing?", "Are you busy?", "How are things going?", "Nini kinaendelea?", "Vipi leo?"]
+  },
+  {
+    "id": "person_identity",
+    "phrases": ["who is mudhihir", "tell me about mudhihir", "who is he", "what does he do", "what is his background", "who is this person", "mudhihir ni nani", "niambie kuhusu mudhihir", "yeye ni nani", "anafanya nini"],
+    "keywords": ["mudhihir", "background", "he", "him", "his", "yeye", "anafanya", "nani"],
+    "examples": ["Who is Mudhihir?", "Tell me about Mudhihir JZ", "Who is he?", "Mudhihir ni nani?", "Yeye ni nani?"]
   },
   {
     "id": "identity",
     "phrases": [
-      "who are you",
       "who is mudhihir",
       "tell me about mudhihir",
-      "what is your name",
-      "wewe ni nani",
       "mimi ni nani",
       "mnahusu nani",
       "niambie kuhusu mudhihir"

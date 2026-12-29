@@ -62,7 +62,7 @@ test('detects English, Kiswahili, mixed language, and language changes', () => {
 
 test('recognizes identity and education questions without guessing vague single words', () => {
   const context = getConversationContext([], 12);
-  assert.equal(recognizeIntent('Who are you?', intents, context, fallbackRules).intent, 'identity');
+  assert.equal(recognizeIntent('Who are you?', intents, context, fallbackRules).intent, 'assistant_identity');
   assert.equal(
     recognizeIntent("Tell me about his education", intents, context, fallbackRules).intent,
     'education',
@@ -77,6 +77,40 @@ test('recognizes a natural Kiswahili career-goal question', () => {
   assert.equal(result.needsClarification, false);
 });
 
+test('recognizes everyday conversation intents and mixed language forms', () => {
+  const context = getConversationContext([], 12);
+  const cases = [
+    ['Who are you?', 'assistant_identity'],
+    ['Unaitwa nani?', 'assistant_identity'],
+    ['What can you do?', 'assistant_capabilities'],
+    ['Unaweza kufanya nini?', 'assistant_capabilities'],
+    ['Who created you?', 'assistant_creator'],
+    ['Are you good?', 'wellbeing'],
+    ['Uko poa?', 'wellbeing'],
+    ['Thanks a lot', 'gratitude'],
+    ['Asante sana', 'gratitude'],
+    ['Sorry', 'apology'],
+    ['Samahani', 'apology'],
+    ['Are you busy?', 'small_talk'],
+    ['Nini kinaendelea?', 'small_talk'],
+  ];
+
+  for (const [question, expected] of cases) {
+    const result = recognizeIntent(question, intents, context, fallbackRules);
+    assert.equal(result.intent, expected, `${question} should resolve to ${expected}`);
+  }
+});
+
+test('resolves person pronouns with context when previously discussing Mudhihir', () => {
+  const context = getConversationContext([
+    { role: 'assistant', intent: 'person_identity', entities: ['mudhihir'], content: 'Mudhihir JZ is an aspiring backend developer.' },
+  ], 12);
+  const result = recognizeIntent('Who is he?', intents, context, fallbackRules);
+  assert.equal(result.intent, 'person_identity');
+  assert.equal(result.isFollowUp, true);
+  assert.ok(result.entities.includes('mudhihir'));
+});
+
 test('uses prior intent for follow-ups and requests clarification when ambiguous', () => {
   const context = getConversationContext([
     { role: 'assistant', intent: 'identity', language: 'en', content: 'I represent Mudhihir.' },
@@ -86,7 +120,7 @@ test('uses prior intent for follow-ups and requests clarification when ambiguous
   assert.equal(followUp.intent, 'identity');
   assert.equal(followUp.isFollowUp, true);
 
-  const ambiguous = recognizeIntent('educational background', intents, {}, fallbackRules);
+  const ambiguous = recognizeIntent('Tell me about that one', intents, {}, fallbackRules);
   assert.equal(ambiguous.needsClarification, true);
 });
 
