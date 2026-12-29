@@ -438,14 +438,17 @@ button {
   gap: 10px;
 }
 
-.chat-assistant > span {
-  display: grid;
+.assistant-avatar {
+  flex: 0 0 auto;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 24%;
+}
+
+.chat-assistant-avatar {
   width: 44px;
   height: 44px;
-  place-items: center;
-  border-radius: 14px;
-  background: #0877ef;
-  color: #fff;
+  background: #dff2ff;
 }
 
 .chat-assistant div {
@@ -473,15 +476,10 @@ button {
   text-align: center;
 }
 
-.chat-empty > span {
-  display: grid;
-  width: 86px;
-  height: 86px;
-  place-items: center;
-  border-radius: 28px;
-  background: #0877ef;
-  color: #fff;
-  font-size: 2.4rem;
+.chat-empty-avatar {
+  width: min(180px, 45vw);
+  height: 210px;
+  object-fit: contain;
 }
 
 .chat-empty h2 {
@@ -498,6 +496,9 @@ button {
   max-width: 75%;
   margin-left: auto;
   margin-bottom: 12px;
+}
+
+.chat-message-content {
   border-radius: 18px 18px 4px 18px;
   background: #0877ef;
   padding: 14px 18px;
@@ -506,8 +507,22 @@ button {
 }
 
 .chat-message--assistant {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 90%;
   margin-left: 0;
   margin-right: auto;
+}
+
+.chat-message-avatar {
+  width: 34px;
+  height: 34px;
+  background: #dff2ff;
+}
+
+.chat-message--assistant .chat-message-content {
+  min-width: 0;
   border-radius: 18px 18px 18px 4px;
   background: rgba(255, 255, 255, 0.94);
   color: #09276c;

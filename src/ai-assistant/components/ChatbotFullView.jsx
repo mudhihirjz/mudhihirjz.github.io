@@ -15,6 +15,7 @@ import { getConversationContext } from '../engine/contextManager.js';
 import { detectLanguage } from '../engine/languageDetector.js';
 import { recognizeIntent } from '../engine/intentRecognizer.js';
 import { generateResponse } from '../engine/responseEngine.js';
+import AssistantAvatar from './AssistantAvatar.jsx';
 import {
   clearConversation,
   loadConversation,
@@ -128,7 +129,7 @@ function ChatbotFullView({ onClose }) {
           <FontAwesomeIcon icon={faArrowLeft} />
         </button>
         <div className="chat-assistant">
-          <span><FontAwesomeIcon icon={faRobot} /></span>
+          <AssistantAvatar className="chat-assistant-avatar" />
           <div>
             <strong>{identity.assistant.name}</strong>
             <small>Portfolio assistant</small>
@@ -150,7 +151,7 @@ function ChatbotFullView({ onClose }) {
           <p className="chat-loading">Loading saved conversation...</p>
         ) : messages.length === 0 ? (
           <div className="chat-empty">
-            <span><FontAwesomeIcon icon={faRobot} /></span>
+            <AssistantAvatar className="chat-empty-avatar" />
             <h2>Hello, I'm {identity.assistant.name}</h2>
             <p>
               {identity.assistant.transparency}
