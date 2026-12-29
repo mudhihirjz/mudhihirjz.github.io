@@ -55,7 +55,7 @@
   },
   {
     "id": "location",
-    "phrases": ["where does mudhihir live", "where does he live", "where is mudhihir based", "where is he based", "where is he from", "what country is he in", "his location", "anaishi wapi", "mudhihir anaishi wapi", "yuko wapi", "anatoka wapi", "anaishi nchi gani", "mkoa wake", "jiji lake", "anapatikana wapi"],
+    "phrases": ["where does mudhihir live", "where does he live", "where is mudhihir based", "where is he based", "where is he from", "what country is he in", "his location", "where mudhihir lives", "anaishi wapi", "mudhihir anaishi wapi", "yuko wapi", "anatoka wapi", "anaishi nchi gani", "mkoa wake", "jiji lake", "anapatikana wapi"],
     "keywords": ["location", "lives", "live", "based", "where", "country", "city", "region", "anaishi", "anatoka", "yuko", "anapatikana", "nchi", "mkoa", "jiji"],
     "examples": ["Where does Mudhihir live?", "Where is he based?", "Anaishi wapi?", "Mudhihir anaishi nchi gani?"]
   },
