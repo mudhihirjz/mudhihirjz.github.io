@@ -400,6 +400,8 @@ button {
   inset: auto 0 0;
   top: var(--chat-viewport-top, 0px);
   height: var(--chat-viewport-height, 100dvh);
+  min-height: 0;
+  box-sizing: border-box;
   display: grid;
   grid-template-columns: 300px minmax(0, 1fr);
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -412,6 +414,7 @@ button {
 
 .chat-main {
   min-width: 0;
+  min-height: 0;
   display: grid;
   grid-template-rows: 74px minmax(0, 1fr) auto;
   height: 100%;
@@ -682,6 +685,10 @@ button {
 }
 
 .chat-conversation {
+  min-height: 0;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
   width: min(760px, calc(100% - 32px));
   margin: 0 auto;
   overflow-y: auto;

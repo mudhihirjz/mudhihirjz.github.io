@@ -144,15 +144,23 @@ function ChatbotFullView({ onClose }) {
     const chat = chatRef.current;
     const viewport = window.visualViewport;
     if (!chat || !viewport) return undefined;
+    let scrollFrame = 0;
     function sync() {
       chat.style.setProperty('--chat-viewport-top', `${viewport.offsetTop}px`);
       chat.style.setProperty('--chat-viewport-height', `${viewport.height}px`);
+      window.cancelAnimationFrame(scrollFrame);
+      scrollFrame = window.requestAnimationFrame(() => {
+        if (conversationRef.current) {
+          conversationRef.current.scrollTop = conversationRef.current.scrollHeight;
+        }
+      });
     }
     sync();
     viewport.addEventListener('resize', sync);
     viewport.addEventListener('scroll', sync);
     window.addEventListener('resize', sync);
     return () => {
+      window.cancelAnimationFrame(scrollFrame);
       viewport.removeEventListener('resize', sync);
       viewport.removeEventListener('scroll', sync);
       window.removeEventListener('resize', sync);
