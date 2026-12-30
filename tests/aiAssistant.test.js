@@ -603,6 +603,13 @@ test('conversation storage does not overwrite malformed legacy history', () => {
   assert.equal(storage.getItem(storageConfig.legacyKey), '{invalid');
 });
 
+test('training dataset includes at least ten thousand unique phrases', () => {
+  const uniquePhrases = new Set(
+    intents.flatMap((intent) => intent.phrases ?? []).map((phrase) => phrase.toLowerCase().trim()),
+  );
+  assert.ok(uniquePhrases.size >= 10000, `expected 10000 phrases, found ${uniquePhrases.size}`);
+});
+
 test('recognizes expanded everyday conversation phrases in English and Kiswahili', () => {
   const context = getConversationContext([], 12);
   const cases = [

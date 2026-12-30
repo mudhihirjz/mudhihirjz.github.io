@@ -173,7 +173,9 @@ export function recognizeIntent(message, intents, context, confidenceRules) {
       'how are things', 'how is life', 'how is your day',
       'how is everything', 'are you doing okay', 'whats new',
       'kuna jipya', 'kuna habari gani', 'mambo yanaendaje',
-      'siku yako imekuwaje',
+      'siku yako imekuwaje', 'inakuaje', 'inakuwaje', 'vipi hapo',
+      'vipi huku', 'mambo yakoje', 'kua aje', 'uko aje',
+      'hali yako ikoje', 'maisha yanaendaje', 'niaje siku',
     ],
     availability_check: [
       'are you there', 'are you available', 'can we talk',
