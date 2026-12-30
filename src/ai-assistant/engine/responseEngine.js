@@ -320,14 +320,14 @@ export function generateResponse({
     country: formatLocation(location, language),
   };
 
-  if (recognition.intent === 'skills' || recognition.intent === 'technology') {
+  if (['skills', 'skills_technology', 'technology'].includes(recognition.intent)) {
     values.topics = skills.topics_displayed.join(', ');
   } else if (recognition.intent === 'interests') {
     values.topics = interests.topics_displayed.join(', ');
     values.categorizedInterests = formatInterestCategories(interests, language);
   } else if (recognition.intent === 'programming') {
     values.topics = skills.topics_displayed.join(', ');
-  } else if (recognition.intent === 'education') {
+  } else if (['education', 'education_background'].includes(recognition.intent)) {
     values.academicHistory = formatAcademicHistory(
       education.education.academic_history,
       language,
@@ -336,12 +336,12 @@ export function generateResponse({
       education.education.higher_education,
       language,
     );
-  } else if (recognition.intent === 'projects') {
+  } else if (['projects', 'project_portfolio_overview'].includes(recognition.intent)) {
     values.projectDetails = formatProjects(projects, language)
       || (language === 'sw' ? 'hakuna miradi ya umma iliyoorodheshwa' : 'no public projects are listed');
-  } else if (recognition.intent === 'contact') {
+  } else if (['contact', 'contact_information'].includes(recognition.intent)) {
     values.publicContactDetails = formatPublicContacts(contacts, language);
-  } else if (recognition.intent === 'professional_opportunities') {
+  } else if (['professional_opportunities', 'availability_opportunities'].includes(recognition.intent)) {
     values.internshipAvailability = formatAvailability(
       contacts.contact.professional_opportunities.internship.availability,
       language,
@@ -352,7 +352,8 @@ export function generateResponse({
     );
   }
 
-  const pattern = patterns.responses[recognition.intent];
+  const responseIntent = recognition.intent;
+  const pattern = patterns.responses[responseIntent];
   const response = selectResponse(pattern, language, conversationCount);
   if (!response) {
     return patterns.fallback[language] ?? patterns.fallback.en;

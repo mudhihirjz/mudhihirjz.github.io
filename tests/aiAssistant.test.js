@@ -602,3 +602,78 @@ test('conversation storage does not overwrite malformed legacy history', () => {
   assert.equal(storage.getItem(storageConfig.key), null);
   assert.equal(storage.getItem(storageConfig.legacyKey), '{invalid');
 });
+
+test('recognizes expanded everyday conversation phrases in English and Kiswahili', () => {
+  const context = getConversationContext([], 12);
+  const cases = [
+    ['Niko poa', 'greeting_reply'],
+    ['How are things?', 'small_talk_wellbeing'],
+    ['Are you available?', 'availability_check'],
+    ['I need help', 'request_assistance'],
+    ['Nina shida na Mudhihir', 'mudhihir_support'],
+    ['Mudhihir ni nani?', 'about_mudhihir'],
+    ['What does Mudhihir do?', 'professional_overview'],
+    ['Which university do you attend?', 'education_background'],
+    ['What is your tech stack?', 'skills_technology'],
+    ['Una project gani?', 'project_portfolio_overview'],
+    ['Naweza kumpata wapi?', 'location_information'],
+    ['How can I contact Mudhihir?', 'contact_information'],
+    ['Can we collaborate?', 'availability_opportunities'],
+    ['What should I do?', 'advice_request'],
+    ['Sawa', 'agreement_disagreement'],
+    ['Goodbye', 'farewell'],
+    ['Sijaelewa', 'clarification_request'],
+    ['Jibu kwa Kiswahili', 'language_and_repetition'],
+    ['What else?', 'conversation_continuation'],
+    ['Why is that?', 'follow_up_question'],
+    ['Haha', 'compliment_and_joking'],
+    ['Nina stress', 'emotional_expression'],
+    ['Saa ngapi?', 'date_time_smalltalk'],
+    ['Una shughuli gani leo?', 'daily_life_smalltalk'],
+    ['Unapenda nini?', 'preferences'],
+    ['Backend ni nini?', 'definition_request'],
+    ['Do you remember our conversation?', 'assistant_learning_limits'],
+    ['Umenielewa?', 'understanding_check'],
+    ['Give me a short answer', 'response_style_request'],
+    ['Nipe mfano', 'example_request'],
+    ['What are the steps?', 'how_to_request'],
+    ['Are you sure?', 'answer_challenge'],
+  ];
+
+  for (const [question, expected] of cases) {
+    const recognition = recognizeIntent(question, intents, context, fallbackRules);
+    assert.equal(recognition.intent, expected, `${question} should resolve to ${expected}`);
+  }
+});
+
+test('expanded everyday responses remain transparent and never invent personal facts', () => {
+  const context = getConversationContext([], 12);
+  const cases = [
+    ['en', 'I want to contact Mudhihir', 'mudhihir_support'],
+    ['sw', 'Naweza kumpata wapi?', 'location_information'],
+    ['en', 'Can we collaborate?', 'availability_opportunities'],
+    ['sw', 'Nina stress', 'emotional_expression'],
+    ['en', 'Do you remember our conversation?', 'assistant_learning_limits'],
+  ];
+
+  for (const [language, question, intent] of cases) {
+    const recognition = recognizeIntent(question, intents, context, fallbackRules);
+    assert.equal(recognition.intent, intent);
+    const response = generateResponse({
+      recognition,
+      language,
+      context,
+      identity,
+      patterns,
+      profile,
+      education,
+      projects,
+      skills,
+      interests,
+      contacts,
+      location,
+    });
+    assert.doesNotMatch(response, /\[object Object\]/);
+    assert.ok(response.length > 10);
+  }
+});

@@ -193,5 +193,197 @@
     "phrases": ["what about that", "and what about", "tell me more", "can you explain more", "na hiyo je", "vipi kuhusu hilo", "endelea kueleza"],
     "keywords": ["more", "that", "those", "it", "hiyo", "hilo", "huyo", "zaidi"],
     "examples": ["What about that?", "Can you tell me more?", "Na hiyo je?"]
+  },
+  {
+    "id": "greeting_reply",
+    "phrases": ["niko poa", "niko fresh", "nipo salama", "naendelea vizuri", "hali ni nzuri", "all good", "i am fine", "i am good", "doing well", "not bad", "everything is fine", "life is good"],
+    "keywords": ["poa", "fresh", "salama", "well", "good", "fine", "sawa"],
+    "examples": ["I'm fine", "Niko poa", "Poa sana", "Doing well", "Everything is fine"]
+  },
+  {
+    "id": "small_talk_wellbeing",
+    "phrases": ["how are things", "how is life", "how is your day", "how is everything", "are you doing okay", "whats new", "kuna jipya", "kuna habari gani", "mambo yanaendaje", "siku yako imekuwaje"],
+    "keywords": ["things", "life", "day", "everything", "new", "siku", "maisha", "mambo"],
+    "examples": ["How are things?", "How is your day?", "Mambo yanaendaje?", "Kuna jambo jipya?"]
+  },
+  {
+    "id": "availability_check",
+    "phrases": ["are you there", "are you available", "can we talk", "do you have a minute", "can i ask you something", "upo", "uko hapo", "unaweza kuongea", "una muda", "nimekupata"],
+    "keywords": ["there", "available", "talk", "minute", "ask", "upo", "uko", "ongea", "muda"],
+    "examples": ["Are you there?", "Can we talk?", "Upo?", "Nimekupata?"]
+  },
+  {
+    "id": "request_assistance",
+    "phrases": ["i need help", "i have a problem", "can you help me", "please help me", "i am stuck", "i dont know what to do", "need guidance", "nina shida", "nahitaji msaada", "naomba msaada", "nimekwama", "sijui nifanye nini"],
+    "keywords": ["help", "problem", "stuck", "guidance", "assistance", "msaada", "shida", "tatizo", "kwama"],
+    "examples": ["I need help", "Can you help me?", "Nina shida", "Nimekwama"]
+  },
+  {
+    "id": "mudhihir_support",
+    "phrases": ["i need to talk to mudhihir", "i want to contact mudhihir", "can you connect me with mudhihir", "nina shida na mudhihir", "nataka kumfikia mudhihir", "nawezaje kuwasiliana na mudhihir", "naomba kuwasiliana naye"],
+    "keywords": ["connect", "contact", "mudhihir", "talk", "discuss", "kuwasiliana", "kumfikia"],
+    "examples": ["I want to contact Mudhihir", "Nina tatizo na Mudhihir", "Nawezaje kuwasiliana naye?"]
+  },
+  {
+    "id": "about_mudhihir",
+    "phrases": ["tell me about mudhihir", "who is mudhihir", "who is this guy", "can you introduce mudhihir", "naomba kumfahamu mudhihir", "mudhihir ni nani", "nipe utambulisho wake", "nataka kumjua zaidi"],
+    "keywords": ["mudhihir", "introduce", "history", "known", "kumfahamu", "utambulisho"],
+    "examples": ["Who is Mudhihir?", "Tell me about Mudhihir", "Mudhihir ni nani?", "Nipe utambulisho wake"]
+  },
+  {
+    "id": "professional_overview",
+    "phrases": ["what does he do", "what is mudhihir involved in", "what is his professional focus", "what field is he in", "mudhihir anafanya nini", "anafanya kazi gani", "shughuli zake ni zipi", "yuko sekta gani"],
+    "keywords": ["professional", "focus", "involved", "work", "field", "specialize", "anafanya", "shughuli", "kazi"],
+    "examples": ["What does Mudhihir do?", "What is his professional focus?", "Mudhihir anafanya nini?"]
+  },
+  {
+    "id": "education_background",
+    "phrases": ["what are you studying", "where do you study", "which university do you attend", "what course are you taking", "are you a university student", "unasoma", "unasoma chuo gani", "unosomea degree gani", "uko mwaka wa ngapi", "elimu yako ikoje"],
+    "keywords": ["studying", "study", "university", "course", "degree", "academic", "unasoma", "chuo", "kozi", "elimu"],
+    "examples": ["What are you studying?", "Which university do you attend?", "Unasoma chuo gani?", "Elimu yako ikoje?"]
+  },
+  {
+    "id": "skills_technology",
+    "phrases": ["what programming languages do you know", "what technologies do you use", "what is your tech stack", "are you a backend developer", "what are your technical skills", "unajua programming", "unatumia lugha gani", "una skills gani", "ujuzi wako ni upi"],
+    "keywords": ["languages", "technologies", "stack", "backend", "frontend", "technical", "skills", "programming", "ujuzi"],
+    "examples": ["What technologies do you use?", "What is your tech stack?", "Unajua programming?", "Una skills gani?"]
+  },
+  {
+    "id": "project_portfolio_overview",
+    "phrases": ["what is your portfolio about", "tell me about your projects", "what projects have you built", "can i see your work", "show me your portfolio", "portfolio yako inahusu nini", "una project gani", "unaweza kuona projects zako", "project zako zinahusu nini"],
+    "keywords": ["portfolio", "projects", "project", "built", "work", "miradi"],
+    "examples": ["Tell me about your projects", "What projects have you built?", "Portfolio yako inahusu nini?", "Una project gani?"]
+  },
+  {
+    "id": "location_information",
+    "phrases": ["where are you based", "where do you live", "where is mudhihir based", "where can i find him", "which city is he in", "unaishi wapi", "mudhihir anaishi wapi", "anatoka wapi", "yuko wapi", "naweza kumpata wapi"],
+    "keywords": ["based", "live", "lives", "location", "city", "office", "anaishi", "anatoka", "yuko", "mji"],
+    "examples": ["Where do you live?", "Where is Mudhihir based?", "Mudhihir anaishi wapi?", "Naweza kumpata wapi?"]
+  },
+  {
+    "id": "contact_information",
+    "phrases": ["how can i contact you", "how can i reach mudhihir", "do you have an email address", "can i get his contact details", "is there a whatsapp number", "nawezaje kuwasiliana", "ninawezaje kumtumia ujumbe", "una namba ya simu", "una whatsapp"],
+    "keywords": ["contact", "reach", "email", "phone", "whatsapp", "kuwasiliana", "mawasiliano", "namba"],
+    "examples": ["How can I contact Mudhihir?", "Do you have an email?", "Nawezaje kuwasiliana naye?"]
+  },
+  {
+    "id": "availability_opportunities",
+    "phrases": ["are you available for work", "are you open to opportunities", "are you looking for an internship", "can we collaborate", "can i work with you", "unapatikana kwa kazi", "unatafuta internship", "una nafasi ya kushirikiana", "unaweza kushirikiana na mimi"],
+    "keywords": ["available", "opportunities", "internship", "collaborate", "collaboration", "freelance", "ushirikiano", "shirikiana"],
+    "examples": ["Are you looking for an internship?", "Can we collaborate?", "Unatafuta internship?", "Una nafasi ya kushirikiana?"]
+  },
+  {
+    "id": "advice_request",
+    "phrases": ["what do you think", "what is your opinion", "what do you suggest", "what should i do", "give me some advice", "unanishauri nini", "nifanye nini", "una maoni gani", "ungependekeza nini"],
+    "keywords": ["think", "opinion", "suggest", "recommend", "advice", "ushauri", "maoni", "pendekeza"],
+    "examples": ["What do you suggest?", "What should I do?", "Unanishauri nini?", "Nipe ushauri"]
+  },
+  {
+    "id": "agreement_disagreement",
+    "phrases": ["ndio", "ndiyo kabisa", "sawa", "nakubaliana", "uko sahihi", "ni kweli", "exactly", "i agree", "correct", "hapana", "sikubaliani", "si kweli", "not really", "maybe", "labda", "inawezekana", "sina uhakika", "im not sure"],
+    "keywords": ["agree", "correct", "right", "yes", "true", "disagree", "maybe", "perhaps", "sawa", "ndiyo", "hapana", "labda", "uhakika"],
+    "examples": ["I agree", "That's right", "Sawa", "Labda", "Si kweli"]
+  },
+  {
+    "id": "farewell",
+    "phrases": ["kwa heri", "tutaonana", "tuonane baadaye", "baadaye", "usiku mwema", "bye", "goodbye", "see you", "see you later", "good night", "take care", "gotta go"],
+    "keywords": ["goodbye", "bye", "later", "heri", "tutaonana", "baadaye", "night"],
+    "examples": ["Goodbye", "Kwa heri", "See you later", "Usiku mwema"]
+  },
+  {
+    "id": "clarification_request",
+    "phrases": ["what do you mean", "i dont understand", "can you explain", "explain that again", "could you clarify", "say that again", "sijaelewa", "una maana gani", "unaweza kueleza zaidi", "rudia tena", "sielewi unachosema"],
+    "keywords": ["understand", "mean", "explain", "clarify", "elaborate", "eleza", "sielewi", "maana", "rudia"],
+    "examples": ["I don't understand", "What do you mean?", "Sijaelewa", "Unaweza kueleza zaidi?"]
+  },
+  {
+    "id": "language_and_repetition",
+    "phrases": ["jibu kwa kiswahili", "tumia english", "can you speak english", "ongea kiswahili", "change to english", "rudia kwa kiingereza", "translate that", "use simple language", "make it simple", "explain in swahili"],
+    "keywords": ["kiswahili", "swahili", "english", "translate", "simple", "repeat", "rudia", "tafsiri"],
+    "examples": ["Jibu kwa Kiswahili", "Can you speak English?", "Explain in Swahili", "Make it simple"]
+  },
+  {
+    "id": "conversation_continuation",
+    "phrases": ["halafu", "kisha", "endelea", "tuendelee", "niambie zaidi", "nini kingine", "kuna zaidi", "okay go on", "tell me more", "what else", "and then", "continue", "go ahead", "im listening"],
+    "keywords": ["halafu", "endelea", "tuendelee", "more", "else", "continue", "go", "listening"],
+    "examples": ["Continue", "Tell me more", "What else?", "Endelea", "Halafu?"]
+  },
+  {
+    "id": "follow_up_question",
+    "phrases": ["why", "why is that", "how come", "how does that work", "can you give an example", "for example", "for instance", "kwa nini", "inakuwaje", "una maana gani hapo", "unaweza kutoa mfano"],
+    "keywords": ["why", "how", "example", "come", "makes", "kwa", "sababu", "mfano"],
+    "examples": ["Why is that?", "How does that work?", "Kwa nini?", "Unaweza kutoa mfano?"]
+  },
+  {
+    "id": "compliment_and_joking",
+    "phrases": ["well done", "good job", "you are smart", "that is impressive", "nice one", "you are funny", "haha", "hahaha", "lol", "unatania", "are you joking", "just kidding", "utanimeza", "umeweza", "uwezo wako"],
+    "keywords": ["well", "done", "good", "job", "smart", "impressive", "funny", "haha", "lol", "joking", "kidding"],
+    "examples": ["Good job", "You're smart", "Haha", "Unatania?", "Safi sana"]
+  },
+  {
+    "id": "emotional_expression",
+    "phrases": ["i am happy", "i am tired", "i am upset", "i am confused", "i am frustrated", "i am excited", "i am stressed", "imefurahi", "nimechoka", "nimekasirika", "nimechanganyikiwa", "nimekata tamaa", "nina stress"],
+    "keywords": ["happy", "tired", "upset", "confused", "frustrated", "excited", "stressed", "furahi", "choka", "kasirika", "stress"],
+    "examples": ["I'm happy", "I'm tired", "Nimefurahi", "Nina stress", "Nimechanganyikiwa"]
+  },
+  {
+    "id": "date_time_smalltalk",
+    "phrases": ["what time is it", "whats today's date", "what day is it today", "leo ni siku gani", "tarehe ngapi leo", "saa ngapi", "ni siku gani kesho", "kesho ni tarehe ngapi"],
+    "keywords": ["time", "date", "day", "today", "tomorrow", "tarehe", "siku", "saa", "kesho"],
+    "examples": ["What time is it?", "What's today's date?", "Leo ni siku gani?", "Saa ngapi?"]
+  },
+  {
+    "id": "daily_life_smalltalk",
+    "phrases": ["what are you up to", "any plans for today", "how was your weekend", "whats happening today", "busy today", "maisha yakoje", "mambo ya mjini", "hali ya hewa ikoje", "leo kuna nini", "una mipango gani", "una shughuli gani leo"],
+    "keywords": ["plans", "weekend", "happening", "busy", "activities", "maisha", "mipango", "shughuli", "hewa"],
+    "examples": ["What are you up to?", "Any plans for today?", "How was your weekend?", "Una shughuli gani leo?"]
+  },
+  {
+    "id": "preferences",
+    "phrases": ["what do you like", "what is your favourite", "what are your interests", "do you like music", "what do you enjoy doing", "what is your hobby", "unapenda nini", "unapendelea nini", "una hobby gani", "unapenda muziki"],
+    "keywords": ["like", "favourite", "favorite", "interests", "music", "enjoy", "hobby", "prefer", "unapenda", "hobby"],
+    "examples": ["What do you like?", "Do you like music?", "Unapenda nini?", "Una hobby gani?"]
+  },
+  {
+    "id": "definition_request",
+    "phrases": ["what does this mean", "define this term", "what is a project", "explain this concept", "what does this word mean", "can you define it", "meaning of portfolio", "what is backend development", "neno hili lina maana gani", "backend ni nini", "maana ya project ni nini"],
+    "keywords": ["mean", "define", "definition", "concept", "word", "meaning", "maana", "fafanua"],
+    "examples": ["What is backend development?", "What is a project?", "Backend ni nini?", "Maana ya project ni nini?"]
+  },
+  {
+    "id": "assistant_learning_limits",
+    "phrases": ["can you learn new things", "do you remember our conversation", "can you remember me", "do you improve over time", "can i teach you something", "can you update your knowledge", "unaweza kujifunza", "unakumbuka mazungumzo yetu", "unaweza kukumbuka", "ukikosea unajirekebisha"],
+    "keywords": ["learn", "remember", "memory", "improve", "teach", "update", "kumbuka", "kujifunza", "rekebisha"],
+    "examples": ["Do you remember our conversation?", "Can you learn new things?", "Unakumbuka mazungumzo yetu?", "Unaweza kujifunza?"]
+  },
+  {
+    "id": "understanding_check",
+    "phrases": ["do you understand", "did you get that", "are you following", "am i making sense", "you get me", "umenielewa", "unaelewa ninachosema", "umenipata", "unaelewa"],
+    "keywords": ["understand", "follow", "sense", "get", "elewa", "umenipata"],
+    "examples": ["Do you understand?", "Did you get that?", "Umenielewa?", "Unaelewa ninachosema?"]
+  },
+  {
+    "id": "response_style_request",
+    "phrases": ["give me a short answer", "explain in detail", "be brief", "keep it simple", "give me more details", "explain step by step", "just the answer", "kwa kifupi", "eleza kwa ufupi", "nipe maelezo zaidi", "eleza kwa undani", "jibu moja kwa moja"],
+    "keywords": ["short", "brief", "detail", "details", "simple", "step", "kifupi", "ufupi", "undani", "moja kwa moja"],
+    "examples": ["Give me a short answer", "Explain in detail", "Kwa kifupi", "Eleza kwa undani"]
+  },
+  {
+    "id": "example_request",
+    "phrases": ["give me an example", "show me an example", "can you demonstrate", "give me a real life example", "show a practical example", "nipe mfano", "toa mfano", "mfano mmoja", "naomba mfano halisi"],
+    "keywords": ["example", "demonstrate", "instance", "practical", "mfano"],
+    "examples": ["Give me an example", "Can you demonstrate?", "Nipe mfano", "Toa mfano"]
+  },
+  {
+    "id": "how_to_request",
+    "phrases": ["how do i do that", "how can i start", "what are the steps", "walk me through it", "guide me step by step", "how can i get started", "nafanyaje", "nianzie wapi", "hatua zake ni zipi", "nawezaje kufanya hivyo", "nielekeze hatua kwa hatua"],
+    "keywords": ["how", "start", "steps", "walk", "guide", "started", "nafanyaje", "nianzie", "hatua"],
+    "examples": ["How do I do that?", "What are the steps?", "Nafanyaje?", "Nianzie wapi?"]
+  },
+  {
+    "id": "answer_challenge",
+    "phrases": ["are you sure", "is that correct", "how do you know", "whats your source", "can you verify that", "i dont think thats right", "that doesnt sound correct", "una uhakika", "hiyo ni kweli", "umeipata wapi hiyo taarifa", "una ushahidi", "sidhani kama ni sahihi"],
+    "keywords": ["sure", "correct", "source", "verify", "evidence", "right", "uhakika", "ushahidi", "taarifa"],
+    "examples": ["Are you sure?", "How do you know?", "Una uhakika?", "Umeipata wapi hiyo taarifa?"]
   }
 ]

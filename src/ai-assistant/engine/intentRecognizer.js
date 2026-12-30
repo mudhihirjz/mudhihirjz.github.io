@@ -118,6 +118,186 @@ export function recognizeIntent(message, intents, context, confidenceRules) {
       matchingMethod: 'exact-expression',
     };
   }
+  const exactEverydayExpressions = {
+    about_mudhihir: [
+      'mudhihir ni nani', 'huyu mudhihir ni nani', 'nani huyo mudhihir',
+      'naomba kumfahamu mudhihir', 'nieleze kuhusu mudhihir',
+      'naomba historia yake', 'nipe utambulisho wake', 'nataka kumjua zaidi',
+    ],
+    professional_overview: [
+      'what does mudhihir do', 'what does he do', 'what is his professional focus',
+      'mudhihir anafanya nini', 'anafanya kazi gani', 'shughuli zake ni zipi',
+    ],
+    education_background: [
+      'what are you studying', 'where do you study', 'which university do you attend',
+      'what course are you taking', 'are you a university student', 'unasoma',
+      'unasoma chuo gani', 'elimu yako ikoje',
+    ],
+    skills_technology: [
+      'what programming languages do you know', 'what technologies do you use',
+      'what is your tech stack', 'what are your technical skills',
+      'unajua programming', 'una skills gani', 'ujuzi wako ni upi',
+    ],
+    project_portfolio_overview: [
+      'what is your portfolio about', 'tell me about your projects',
+      'what projects have you built', 'can i see your work',
+      'una project gani', 'portfolio yako inahusu nini',
+    ],
+    location_information: [
+      'where are you based', 'where do you live', 'where is mudhihir based',
+      'which city is he in', 'unaishi wapi',
+      'naweza kumpata wapi',
+    ],
+    contact_information: [
+      'how can i contact you', 'how can i reach mudhihir',
+      'how can i contact mudhihir', 'do you have an email address',
+      'can i get his contact details', 'nawezaje kuwasiliana',
+      'nawezaje kuwasiliana na mudhihir',
+    ],
+    availability_opportunities: [
+      'are you available for work', 'are you open to opportunities',
+      'are you looking for an internship', 'can we collaborate',
+      'can i work with you', 'unatafuta internship', 'una nafasi ya kushirikiana',
+    ],
+    advice_request: [
+      'what do you think', 'what is your opinion', 'what do you suggest',
+      'what should i do', 'give me some advice', 'unanishauri nini',
+      'nifanye nini', 'ungependekeza nini',
+    ],
+    greeting_reply: [
+      'niko poa', 'niko fresh', 'nipo salama', 'naendelea vizuri',
+      'hali ni nzuri', 'all good', 'i am fine', 'i am good',
+      'doing well', 'not bad', 'i am okay', 'life is good',
+    ],
+    small_talk_wellbeing: [
+      'how are things', 'how is life', 'how is your day',
+      'how is everything', 'are you doing okay', 'whats new',
+      'kuna jipya', 'kuna habari gani', 'mambo yanaendaje',
+      'siku yako imekuwaje',
+    ],
+    availability_check: [
+      'are you there', 'are you available', 'can we talk',
+      'do you have a minute', 'can i ask you something',
+      'upo', 'uko hapo', 'unaweza kuongea', 'una muda', 'nimekupata',
+    ],
+    request_assistance: [
+      'i need help', 'i have a problem', 'can you help me',
+      'please help me', 'i am stuck', 'i dont know what to do',
+      'nina shida', 'nina tatizo', 'nahitaji msaada', 'naomba msaada',
+      'nimekwama', 'sijui nifanye nini',
+    ],
+    farewell: [
+      'goodbye', 'bye', 'kwa heri', 'tutaonana', 'tuonane baadaye',
+      'baadaye', 'usiku mwema', 'good night', 'take care', 'gotta go',
+    ],
+    clarification_request: [
+      'what do you mean', 'i dont understand', 'can you explain',
+      'could you clarify', 'say that again', 'sijaelewa',
+      'una maana gani', 'sielewi unachosema',
+    ],
+    agreement_disagreement: [
+      'ndio', 'ndiyo kabisa', 'sawa', 'nakubaliana', 'uko sahihi',
+      'ni kweli', 'exactly', 'i agree', 'correct', 'hapana',
+      'sikubaliani', 'si kweli', 'not really', 'maybe', 'labda',
+      'inawezekana', 'sina uhakika', 'i am not sure',
+    ],
+    language_and_repetition: [
+      'jibu kwa kiswahili', 'tumia english', 'can you speak english',
+      'ongea kiswahili', 'change to english', 'rudia kwa kiingereza',
+      'make it simple', 'explain in swahili',
+    ],
+    conversation_continuation: [
+      'halafu', 'kisha', 'endelea', 'tuendelee', 'niambie zaidi',
+      'nini kingine', 'kuna zaidi', 'okay go on', 'tell me more',
+      'what else', 'and then', 'continue', 'go ahead', 'im listening',
+    ],
+    follow_up_question: [
+      'why', 'why is that', 'how come', 'how does that work',
+      'can you give an example', 'kwa nini', 'inakuwaje',
+      'unaweza kutoa mfano',
+    ],
+    compliment_and_joking: [
+      'good job', 'well done', 'you are smart', 'that is impressive',
+      'nice one', 'you are funny', 'haha', 'hahaha', 'lol',
+      'unatania', 'are you joking', 'just kidding',
+    ],
+    emotional_expression: [
+      'i am happy', 'i am tired', 'i am upset', 'i am confused',
+      'i am frustrated', 'i am excited', 'i am stressed',
+      'nimefurahi', 'nimechoka', 'nimekasirika', 'nimechanganyikiwa',
+      'nimekata tamaa', 'nina stress',
+    ],
+    date_time_smalltalk: [
+      'what time is it', 'whats todays date', 'what day is it today',
+      'leo ni siku gani', 'tarehe ngapi leo', 'saa ngapi',
+      'ni siku gani kesho',
+    ],
+    daily_life_smalltalk: [
+      'what are you up to', 'any plans for today', 'how was your weekend',
+      'whats happening today', 'busy today', 'maisha yakoje',
+      'leo kuna nini', 'una mipango gani', 'una shughuli gani leo',
+    ],
+    preferences: [
+      'what do you like', 'what is your favourite', 'what are your interests',
+      'do you like music', 'what do you enjoy doing', 'what is your hobby',
+      'unapenda nini', 'unapendelea nini', 'una hobby gani',
+    ],
+    definition_request: [
+      'what does this mean', 'define this term', 'what is a project',
+      'what does this word mean', 'can you define it', 'meaning of portfolio',
+      'what is backend development', 'neno hili lina maana gani',
+      'backend ni nini', 'maana ya project ni nini',
+    ],
+    assistant_learning_limits: [
+      'can you learn new things', 'do you remember our conversation',
+      'can you remember me', 'do you improve over time',
+      'can i teach you something', 'can you update your knowledge',
+      'unaweza kujifunza', 'unakumbuka mazungumzo yetu',
+    ],
+    understanding_check: [
+      'do you understand', 'did you get that', 'are you following',
+      'am i making sense', 'you get me', 'umenielewa',
+      'unaelewa ninachosema', 'umenipata',
+    ],
+    response_style_request: [
+      'give me a short answer', 'explain in detail', 'be brief',
+      'keep it simple', 'give me more details', 'explain step by step',
+      'just the answer', 'kwa kifupi', 'eleza kwa ufupi',
+      'nipe maelezo zaidi', 'eleza kwa undani', 'jibu moja kwa moja',
+    ],
+    example_request: [
+      'give me an example', 'show me an example', 'can you demonstrate',
+      'give me a real life example', 'show a practical example',
+      'nipe mfano', 'toa mfano', 'mfano mmoja', 'naomba mfano halisi',
+    ],
+    how_to_request: [
+      'how do i do that', 'how can i start', 'what are the steps',
+      'walk me through it', 'guide me step by step', 'how can i get started',
+      'nafanyaje', 'nianzie wapi', 'hatua zake ni zipi',
+      'nawezaje kufanya hivyo', 'nielekeze hatua kwa hatua',
+    ],
+    answer_challenge: [
+      'are you sure', 'is that correct', 'how do you know', 'whats your source',
+      'can you verify that', 'i dont think thats right',
+      'that doesnt sound correct', 'una uhakika', 'hiyo ni kweli',
+      'umeipata wapi hiyo taarifa', 'una ushahidi',
+    ],
+  };
+
+  for (const [intentId, expressions] of Object.entries(exactEverydayExpressions)) {
+    if (expressions.includes(normalized)) {
+      return {
+        intent: intentId,
+        confidence: 0.95,
+        confidenceLevel: 'high',
+        needsClarification: false,
+        isFollowUp: false,
+        entities,
+        matchedPatterns: [`exact-${intentId}`],
+        matchingMethod: 'exact-expression',
+      };
+    }
+  }
   if (
     /^(who is he|who is him|who is this person|yeye ni nani|huyu ni nani)\s*$/.test(normalized)
   ) {

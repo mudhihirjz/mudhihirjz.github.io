@@ -197,6 +197,134 @@
     "goodbye": {
       "en": ["Goodbye! Feel free to return if you have another question."],
       "sw": ["Kwa heri! Karibu tena ukiwa na swali jingine."]
+    },
+    "greeting_reply": {
+      "en": ["Glad to hear that. How can I help you today?"],
+      "sw": ["Nimefurahi kusikia hivyo. Nikusaidie kwa nini leo?"]
+    },
+    "small_talk_wellbeing": {
+      "en": ["I'm available and ready to continue. I don't experience human daily life, but I can help with portfolio questions."],
+      "sw": ["Nipo tayari kuendelea. Sina maisha ya kibinafsi kama mtu, lakini ninaweza kusaidia kwa maswali ya portfolio."]
+    },
+    "availability_check": {
+      "en": ["Yes, I'm available here. What would you like to ask?"],
+      "sw": ["Ndiyo, niko hapa. Ungependa kuniuliza nini?"]
+    },
+    "request_assistance": {
+      "en": ["Of course. Tell me what you need help with so I can direct you to the relevant verified information."],
+      "sw": ["Bila shaka. Niambie unahitaji msaada kuhusu nini ili nikusaidie kwa taarifa zilizothibitishwa."]
+    },
+    "mudhihir_support": {
+      "en": ["I can explain Mudhihir's public portfolio information or help you find his available public contact details. I cannot connect you to him directly."],
+      "sw": ["Naweza kuelezea taarifa za umma za Mudhihir au kukusaidia kupata mawasiliano yake ya umma yaliyopo. Siwezi kumunganisha moja kwa moja."]
+    },
+    "about_mudhihir": {
+      "en": ["Mudhihir JZ is {careerGoal}. His verified professional focus is {professionalFocus}, and his academic history is {educationSummary}"],
+      "sw": ["Mudhihir JZ ni {careerGoal}. Mwelekeo wake ulio na taarifa ni {professionalFocus}. {educationSummary}"]
+    },
+    "professional_overview": {
+      "en": ["His professional focus is {professionalFocus}. The profile describes him as {careerGoal}."],
+      "sw": ["Mwelekeo wake wa kitaaluma ni {professionalFocus}. Wasifu unamtaja kama {careerGoal}."]
+    },
+    "education_background": {
+      "en": ["His previously shared education record is {academicHistory}. Higher education status: {higherEducationStatus}."],
+      "sw": ["Taarifa ya elimu aliyowahi kutoa ni {academicHistory}. Hali ya elimu ya juu: {higherEducationStatus}."]
+    },
+    "skills_technology": {
+      "en": ["The listed technical skills are: {categorizedSkills}. These are learning topics unless the portfolio confirms otherwise."],
+      "sw": ["Ujuzi wa teknolojia uliotajwa ni: {categorizedSkills}. Hizi ni mada za kujifunza isipokuwa portfolio itathibitisha vingine."]
+    },
+    "project_portfolio_overview": {
+      "en": ["Public projects: {projectDetails}"],
+      "sw": ["Miradi ya umma: {projectDetails}"]
+    },
+    "location_information": {
+      "en": ["Mudhihir JZ is from {country}. I don't share an exact residential address or city/region details that have not been confirmed."],
+      "sw": ["Mudhihir JZ anatoka {country}. Sishiriki anwani kamili ya makazi wala jiji/mkoa ambao haujathibitishwa."]
+    },
+    "contact_information": {
+      "en": ["{publicContactDetails}"],
+      "sw": ["{publicContactDetails}"]
+    },
+    "availability_opportunities": {
+      "en": ["Internship availability: {internshipAvailability}. Collaboration availability: {collaborationAvailability}. Please use the portfolio's verified contact options for updates."],
+      "sw": ["Upatikanaji wa internship: {internshipAvailability}. Upatikanaji wa collaboration: {collaborationAvailability}. Tumia njia za mawasiliano zilizothibitishwa kwa taarifa mpya."]
+    },
+    "advice_request": {
+      "en": ["I can offer general guidance, but I cannot make decisions for you. Tell me the specific situation and what options you are considering."],
+      "sw": ["Naweza kutoa mwongozo wa jumla, lakini siwezi kuamua kwa niaba yako. Niambie hali husika na chaguo unazozifikiria."]
+    },
+    "agreement_disagreement": {
+      "en": ["Understood. If you'd like, we can continue with that topic or clarify it further."],
+      "sw": ["Nimeelewa. Ikiwa ni sawa, tunaweza kuendelea na mada hiyo au kuifafanua zaidi."]
+    },
+    "farewell": {
+      "en": ["Goodbye! You're welcome to return whenever you have another question."],
+      "sw": ["Kwa heri! Karibu tena ukiwa na swali jingine."]
+    },
+    "clarification_request": {
+      "en": ["Could you repeat that with a little more detail? I will answer only from verified portfolio information."],
+      "sw": ["Unaweza kurudia kwa maelezo kidogo zaidi? Nitajibu kwa kutumia taarifa zilizothibitishwa tu."]
+    },
+    "language_and_repetition": {
+      "en": ["I can continue in English. For the clearest result, please repeat or ask your question in English."],
+      "sw": ["Naweza kuendelea kwa Kiswahili. Tafadhali rudia swali au uliulize kwa Kiswahili ili nijibu kwa uwazi."]
+    },
+    "conversation_continuation": {
+      "en": ["I'm listening. What else would you like to know about Mudhihir or this portfolio?"],
+      "sw": ["Ninasikiliza. Nini kingine ungependa kujua kuhusu Mudhihir au portfolio hii?"]
+    },
+    "follow_up_question": {
+      "en": ["Please provide the sentence or topic you want me to explain, and I will connect it to the most relevant verified information."],
+      "sw": ["Tafadhali taja sentensi au mada unayotaka nifafanue, nitahusisha na taarifa husika zilizothibitishwa."]
+    },
+    "compliment_and_joking": {
+      "en": ["Thank you! I'm here to keep the conversation useful and accurate."],
+      "sw": ["Asante! Nipo hapa ili mazungumzo yawe ya msaada na sahihi."]
+    },
+    "emotional_expression": {
+      "en": ["I'm sorry you're going through that. I can't provide medical or professional counseling, but I'm here to listen or help with the portfolio."],
+      "sw": ["Pole kwa hali hiyo. Siwezi kutoa ushauri wa kitabibu au kitaalamu, lakini niko hapa kusikiliza au kusaidia kwa portfolio."]
+    },
+    "date_time_smalltalk": {
+      "en": ["I don't maintain a separate live clock. I can show your device's local date and time where the interface supports it."],
+      "sw": ["Sina saa ya moja kwa moja ya kujitegemea. Ninaweza kutumia tarehe na saa ya kifaa chako pale kiolesura kinapoitumia."]
+    },
+    "daily_life_smalltalk": {
+      "en": ["I don't have personal activities or plans. I can continue with questions about Mudhihir or the portfolio."],
+      "sw": ["Sina shughuli au mipango ya kibinafsi. Tunaweza kuendelea na maswali kuhusu Mudhihir au portfolio."]
+    },
+    "preferences": {
+      "en": ["I don't have personal preferences or hobbies. I can describe Mudhihir's listed interests and learning topics instead."],
+      "sw": ["Sina mapendeleo au hobbies binafsi. Badala yake, naweza kuelezea maslahi na mada za kujifunza zilizoorodheshwa za Mudhihir."]
+    },
+    "definition_request": {
+      "en": ["I can explain a listed portfolio concept if it appears in the portfolio knowledge. Ask for backend development, a project, skills, or another topic listed here."],
+      "sw": ["Naweza kueleza dhana iliyoorodheshwa kwenye portfolio. Uliza kuhusu backend development, project, ujuzi, au mada nyingine iliyopo hapa."]
+    },
+    "assistant_learning_limits": {
+      "en": ["I use fixed knowledge and conversation context in this browser. I don't automatically learn or update my knowledge from each conversation; changes require a developer update."],
+      "sw": ["Ninatumia maarifa yaliyowekwa na muktadha wa mazungumzo kwenye kivinjari hiki. Sijifunzi moja kwa moja kutoka kwa kila mazungumzo; mabadiliko yanahitaji msanidi kuyasasisha."]
+    },
+    "understanding_check": {
+      "en": ["I process your message using the configured local rules and the available context. If a detail is unclear, please add more context."],
+      "sw": ["Ninachakata ujumbe wako kwa kanuni za ndani na muktadha uliopo. Kama sehemu haijafafanuka, tafadhali ongeza muktadha zaidi."]
+    },
+    "response_style_request": {
+      "en": ["I can keep the answer concise and direct. Tell me what topic you want summarized."],
+      "sw": ["Naweza kufupisha jibu na kulieleza moja kwa moja. Niambie mada unayotaka nifupishe."]
+    },
+    "example_request": {
+      "en": ["Which verified portfolio topic would you like an example for: skills, projects, education, or another listed topic?"],
+      "sw": ["Ni mada gani iliyothibitishwa kwenye portfolio ungependa mfano wake: ujuzi, miradi, elimu, au mada nyingine iliyoorodheshwa?"]
+    },
+    "how_to_request": {
+      "en": ["I can guide you only through information and steps that are already available or generally verifiable. Tell me the specific task you want to start."],
+      "sw": ["Naweza kukuongoza kupitia taarifa na hatua zilizopo au zinazoweza kuthibitishwa. Niambie kazi husika unayotaka kuanza."]
+    },
+    "answer_challenge": {
+      "en": ["I answer only from the configured knowledge in this portfolio. If you think a result is wrong, recheck the verified source or tell me what detail needs clarification."],
+      "sw": ["Ninajibu kutoka kwa maarifa yaliyosanidiwa kwenye portfolio hii pekee. Ukidhani jibu si sahihi, kagua taarifa iliyothibitishwa au niambie sehemu inayohitaji ufafanuzi."]
     }
   },
   "clarification": {
