@@ -23,9 +23,10 @@ import fallbackRules from '../training/fallback-rules.json';
 import intents from '../training/intents.json';
 import languageRules from '../training/language-rules.json';
 import responsePatterns from '../training/response-patterns.json';
+import conversationExamples from '../training/conversation-examples.json';
 import { getConversationContext } from '../engine/contextManager.js';
 import { detectLanguage } from '../engine/languageDetector.js';
-import { recognizeIntent } from '../engine/intentRecognizer.js';
+import { mergeConversationExamples, recognizeIntent } from '../engine/intentRecognizer.js';
 import { recognizeEntities } from '../engine/entityRecognizer.js';
 import { generateResponse } from '../engine/responseEngine.js';
 import {
@@ -44,6 +45,8 @@ import {
 import AssistantAvatar from './AssistantAvatar.jsx';
 import ChatInput from './ChatInput.jsx';
 import MessageBubble from './MessageBubble.jsx';
+
+const trainedIntents = mergeConversationExamples(intents, conversationExamples);
 
 function isStorageException(error) {
   return error instanceof DOMException
@@ -242,7 +245,7 @@ function ChatbotFullView({ onClose }) {
       languageRules,
       context.language ?? assistantConfig.defaultLanguage,
     );
-    const recognition = recognizeIntent(content, intents, context, fallbackRules);
+    const recognition = recognizeIntent(content, trainedIntents, context, fallbackRules);
     const entities = recognizeEntities(content);
     const response = generateResponse({
       recognition,

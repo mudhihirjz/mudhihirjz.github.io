@@ -3,7 +3,10 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { getConversationContext } from '../src/ai-assistant/engine/contextManager.js';
 import { detectLanguage } from '../src/ai-assistant/engine/languageDetector.js';
-import { recognizeIntent } from '../src/ai-assistant/engine/intentRecognizer.js';
+import {
+  mergeConversationExamples,
+  recognizeIntent,
+} from '../src/ai-assistant/engine/intentRecognizer.js';
 import { normalizeMessage } from '../src/ai-assistant/engine/messageNormalizer.js';
 import { generateResponse } from '../src/ai-assistant/engine/responseEngine.js';
 import {
@@ -37,6 +40,8 @@ const skills = readJson('../src/ai-assistant/knowledge/skills.json');
 const interests = readJson('../src/ai-assistant/knowledge/interests.json');
 const location = readJson('../src/ai-assistant/knowledge/location.json');
 const patterns = readJson('../src/ai-assistant/training/response-patterns.json');
+const conversationExamples = readJson('../src/ai-assistant/training/conversation-examples.json');
+const trainedIntents = mergeConversationExamples(intents, conversationExamples);
 
 class MemoryStorage {
   values = new Map();
@@ -608,6 +613,25 @@ test('training dataset includes at least ten thousand unique phrases', () => {
     intents.flatMap((intent) => intent.phrases ?? []).map((phrase) => phrase.toLowerCase().trim()),
   );
   assert.ok(uniquePhrases.size >= 10000, `expected 10000 phrases, found ${uniquePhrases.size}`);
+});
+
+test('natural conversation corpus resolves to its configured intent', () => {
+  const context = getConversationContext([], 12);
+  let checked = 0;
+
+  for (const conversation of conversationExamples) {
+    const userTurn = conversation.turns?.find((turn) => turn.user);
+    if (!userTurn) continue;
+    const recognition = recognizeIntent(userTurn.user, trainedIntents, context, fallbackRules);
+    assert.equal(
+      recognition.intent,
+      userTurn.intent,
+      `${userTurn.user} should resolve to ${userTurn.intent}`,
+    );
+    checked += 1;
+  }
+
+  assert.ok(checked >= 50, `expected at least 50 natural examples, found ${checked}`);
 });
 
 test('recognizes expanded everyday conversation phrases in English and Kiswahili', () => {

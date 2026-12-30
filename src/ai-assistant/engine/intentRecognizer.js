@@ -10,15 +10,55 @@ const stopWords = new Set([
 ]);
 
 const singleWordIntents = new Set(['greeting', 'thanks', 'goodbye']);
+const intentCache = new WeakMap();
+
+function getIntentCache(intents) {
+  let cache = intentCache.get(intents);
+  if (cache) return cache;
+
+  cache = intents.map((intent) => ({
+    id: intent.id,
+    normalizedPhrases: (intent.phrases ?? []).map(normalizeMessage),
+    normalizedKeywords: (intent.keywords ?? []).map(normalizeMessage),
+    examples: (intent.examples ?? []).map((example) => {
+      const tokens = new Set(meaningfulTokens(example));
+      return { tokens, size: tokens.size };
+    }),
+  }));
+  intentCache.set(intents, cache);
+  return cache;
+}
+
+export function mergeConversationExamples(intents, conversationExamples) {
+  const merged = intents.map((intent) => ({
+    ...intent,
+    phrases: [...(intent.phrases ?? [])],
+    keywords: [...(intent.keywords ?? [])],
+    examples: [...(intent.examples ?? [])],
+  }));
+
+  for (const conversation of conversationExamples ?? []) {
+    for (const turn of conversation.turns ?? []) {
+      if (!turn.user || typeof turn.intent !== 'string') continue;
+      const intent = merged.find((item) => item.id === turn.intent);
+      if (!intent) continue;
+      const phrase = turn.user.trim();
+      if (!intent.phrases.includes(phrase)) intent.phrases.push(phrase);
+      if (!intent.examples.includes(phrase)) intent.examples.push(phrase);
+    }
+  }
+
+  return merged;
+}
 
 function meaningfulTokens(message) {
   return tokenizeMessage(message).filter((token) => token.length > 2 && !stopWords.has(token));
 }
 
-function scoreIntent(message, intent) {
+function scoreIntent(message, intent, cachedIntent) {
   const normalized = ` ${normalizeMessage(message)} `;
   const tokens = new Set(tokenizeMessage(message));
-  const phrases = intent.phrases.map(normalizeMessage);
+  const phrases = cachedIntent.normalizedPhrases;
   let phraseScore = 0;
 
   for (const phrase of phrases) {
@@ -35,8 +75,7 @@ function scoreIntent(message, intent) {
     phraseScore = Math.max(phraseScore, score);
   }
 
-  const matchedKeywords = intent.keywords.filter((keyword) => {
-    const normalizedKeyword = normalizeMessage(keyword);
+  const matchedKeywords = cachedIntent.normalizedKeywords.filter((normalizedKeyword) => {
     return normalizedKeyword.includes(' ')
       ? normalized.includes(` ${normalizedKeyword} `)
       : tokens.has(normalizedKeyword);
@@ -45,12 +84,11 @@ function scoreIntent(message, intent) {
 
   const inputTokens = new Set(meaningfulTokens(message));
   let exampleScore = 0;
-  for (const example of intent.examples) {
-    const exampleTokens = new Set(meaningfulTokens(example));
-    const overlap = [...exampleTokens].filter((token) => inputTokens.has(token)).length;
-    if (overlap < 2 || exampleTokens.size === 0) continue;
+  for (const example of cachedIntent.examples) {
+    const overlap = [...example.tokens].filter((token) => inputTokens.has(token)).length;
+    if (overlap < 2 || example.size === 0) continue;
 
-    const coverage = overlap / exampleTokens.size;
+    const coverage = overlap / example.size;
     const precision = overlap / Math.max(1, inputTokens.size);
     exampleScore = Math.max(exampleScore, 0.25 + coverage * 0.24 + precision * 0.18);
   }
@@ -118,7 +156,30 @@ export function recognizeIntent(message, intents, context, confidenceRules) {
       matchingMethod: 'exact-expression',
     };
   }
+  const greetingExpressions = [
+    'niaje', 'niaje boss', 'mambo', 'mambo vipi', 'vipi',
+    'sasa', 'freshi', 'poa', 'oya', 'oya vipi', 'shikamoo',
+    'sup', 'yo', 'long time',
+  ];
+  if (greetingExpressions.includes(normalized)) {
+    return {
+      intent: 'greeting',
+      confidence: 0.95,
+      confidenceLevel: 'high',
+      needsClarification: false,
+      isFollowUp: false,
+      entities,
+      matchedPatterns: ['exact-greeting'],
+      matchingMethod: 'exact-expression',
+    };
+  }
   const exactEverydayExpressions = {
+    assistant_capabilities: [
+      'what can you do', 'what can you help me with', 'how can you help',
+      'what are your capabilities', 'unaweza kufanya nini',
+      'unaweza kunisaidia aje', 'bro unaweza kunisaidia',
+      'hii assistant ina nguvu gani',
+    ],
     about_mudhihir: [
       'mudhihir ni nani', 'huyu mudhihir ni nani', 'nani huyo mudhihir',
       'naomba kumfahamu mudhihir', 'nieleze kuhusu mudhihir',
@@ -132,6 +193,12 @@ export function recognizeIntent(message, intents, context, confidenceRules) {
       'what are you studying', 'where do you study', 'which university do you attend',
       'what course are you taking', 'are you a university student', 'unasoma',
       'unasoma chuo gani', 'elimu yako ikoje',
+    ],
+    education: [
+      'tell me about mudhihirs education',
+      'what is mudhihirs educational background',
+      'mudhihir alisoma wapi',
+      'what did mudhihir study',
     ],
     skills_technology: [
       'what programming languages do you know', 'what technologies do you use',
@@ -168,6 +235,8 @@ export function recognizeIntent(message, intents, context, confidenceRules) {
       'niko poa', 'niko fresh', 'nipo salama', 'naendelea vizuri',
       'hali ni nzuri', 'all good', 'i am fine', 'i am good',
       'doing well', 'not bad', 'i am okay', 'life is good',
+      'poa hivyo', 'poa tu', 'sawa tu', 'niko fresh kabisa',
+      'fresh kabisa', 'vitu vyote poa', 'niko shwari', 'niko fine',
     ],
     small_talk_wellbeing: [
       'how are things', 'how is life', 'how is your day',
@@ -181,6 +250,7 @@ export function recognizeIntent(message, intents, context, confidenceRules) {
       'are you there', 'are you available', 'can we talk',
       'do you have a minute', 'can i ask you something',
       'upo', 'uko hapo', 'unaweza kuongea', 'una muda', 'nimekupata',
+      'nimekupata sasa', 'uko online', 'una minute kidogo',
     ],
     request_assistance: [
       'i need help', 'i have a problem', 'can you help me',
@@ -317,8 +387,12 @@ export function recognizeIntent(message, intents, context, confidenceRules) {
     }
   }
 
+  const cachedIntents = getIntentCache(intents);
   const ranked = intents
-    .map((intent) => ({ intent: intent.id, confidence: scoreIntent(message, intent) }))
+    .map((intent, index) => ({
+      intent: intent.id,
+      confidence: scoreIntent(message, intent, cachedIntents[index]),
+    }))
     .sort((left, right) => right.confidence - left.confidence);
   const followUpMatch = ranked.find((match) => match.intent === 'follow_up');
   const previousIntent = context.previousIntent;
